@@ -20,9 +20,12 @@ const CONFIG = {
   fechaViaje: "Noche del domingo 13 de diciembre de 2026",
   destino: "Vagón Orient Express · Calle Molino · Casas Altas",
   firma: "El Viajero",
+  // Botón "Ir al andén" bajo el billete: enlace a la ubicación del vagón.
+  // Si quieres el punto exacto, abre Google Maps, pulsa sobre el vagón, "Compartir" y pega aquí el enlace.
+  enlaceAnden: "https://www.google.com/maps/search/?api=1&query=Vag%C3%B3n+Orient+Express+Calle+Molino+Casas+Altas+Valencia",
   palabraFinal: "EXPRESS",
   // Otras formas aceptadas en el enigma final
-  palabraFinalAlternativas: ["ORIENT EXPRESS", "ORIENTEXPRESS", "EL ORIENT EXPRESS"],
+  palabraFinalAlternativas: ["ORIENT EXPRESS", "EL ORIENT EXPRESS", "EXPRESO", "ORIENTE EXPRESS", "ORIENT EXPRESO"],
 };
 
 const INTRO = {
@@ -170,9 +173,13 @@ const FALLOS = [
 
 const ENIGMA = {
   titulo: "La tarjeta dorada",
-  texto:
-    "Las siete piezas encajan y forman una tarjeta dorada, gastada por los años. En el centro aparecen unas letras desordenadas. Son el nombre de lo que el Viajero dejó escondido en Casas Altas aquella noche… o, mejor dicho, su segunda palabra. La primera significa «por donde sale el sol».",
-  pregunta: "¿Qué palabra forman las piezas?",
+  texto: [
+    "Las siete piezas encajan y forman una tarjeta dorada, gastada por los años. Y de repente todo cobra sentido.",
+    "El silbido que despertó al pueblo. La hilera de ventanitas iluminadas que vio Pablo, como un hotel que se movía. El vapor subiendo hacia la luna. Carbonilla y Hollín oliendo a carbón. El camino recto que siguieron las bicis. El traqueteo que mecía al Viajero hasta el amanecer.",
+    "Aquella noche no llegó solo un forastero: llegó un tren. El más elegante y legendario de todos, con coches cama de madera y terciopelo, que cruzaba Europa de punta a punta, «de donde se pone el sol hasta donde sale», como le dijo el Viajero a Tomás.",
+    "Su nombre tiene dos palabras. La primera significa «por donde sale el sol». La segunda está escrita en tus siete pedazos, aunque el viento los ha desordenado.",
+  ],
+  pregunta: "¿Qué palabra forman tus siete pedazos?",
 };
 
 const FINAL = {
@@ -181,7 +188,6 @@ const FINAL = {
   titulo: "El Orient Express",
   mensaje: [
     "Aquella noche de niebla, el tren más legendario del mundo, el que unía París con Estambul, se desvió de su camino y se detuvo en el valle del Turia. Al amanecer siguió su viaje… pero uno de sus coches cama se quedó en Casas Altas, esperando.",
-    "El botón con la W, las maletas llenas de etiquetas, el silbido, el vaivén, el viajero que iba hacia donde sale el sol: todo eran pistas.",
     "Aquel coche cama nunca volvió a moverse. Sigue en la calle Molino, y en la puerta del compartimento 7 cuelga desde entonces una tarjeta que dice «Reservado». Nadie en el pueblo supo nunca para quién…",
     "Hasta hoy. Estaba reservado para nosotros.",
   ],

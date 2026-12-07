@@ -126,7 +126,7 @@
 
   function pintarEnigma() {
     $("enigma-titulo").textContent = ENIGMA.titulo;
-    $("enigma-texto").textContent = ENIGMA.texto;
+    parrafos($("enigma-texto"), [].concat(ENIGMA.texto), "relato");
     $("enigma-pregunta").textContent = ENIGMA.pregunta;
     const c = $("mezcla");
     c.innerHTML = "";
@@ -139,6 +139,7 @@
     $("final-titulo").textContent = FINAL.titulo;
     $("final-img").src = FINAL.imagen;
     $("final-vagon").src = FINAL.imagenVagon;
+    $("btn-anden").href = CONFIG.enlaceAnden;
     parrafos($("final-mensaje"), FINAL.mensaje);
     $("final-firma").textContent = FINAL.firmaFinal;
     lanzarConfeti();
