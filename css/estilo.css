@@ -249,3 +249,6 @@ h3 { font-family: var(--serif); font-size: 1.05rem; margin: 0 0 .3em; color: var
 .billete-foto { margin: 28px -8px 10px; animation: billete 1.6s cubic-bezier(.2,1.2,.3,1) both .4s; }
 .billete-foto img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(201,162,74,.5); }
 .billete-foto figcaption { text-align: center; font-family: var(--maquina); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--oro); margin-top: 12px; }
+
+.billete-foto img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 16px 26px rgba(0,0,0,.6)); }
+.boton-anden { text-align: center; text-decoration: none; margin-top: 22px; }
