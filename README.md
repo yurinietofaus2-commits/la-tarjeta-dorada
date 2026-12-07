@@ -23,20 +23,22 @@ Todo está en **`js/estaciones.js`**. Para cambiar el orden, mueve los bloques `
 
 ## Chuleta del organizador
 
-| # | Guardián (mural) | Pregunta | Respuesta | Letra |
-|---|------------------|----------|-----------|-------|
-| 1 | Las palomas del horno | ¿Cuántas palomas en el cable? | 5 | S |
-| 2 | Tomás (la regadera del Tornajo) | ¿Nombre de la calle? | Barraca | R |
-| 3 | Pablo (el pescador de la ventana) | ¿Con qué pesca? | Caña | E |
-| 4 | Carbonilla (el gato del mirador) | ¿Junto a qué está? | Banco | X |
-| 5 | Hollín (las bicis de las cruces) | ¿Qué animal va en el sillín? | Gato | P |
-| 6 | Lucía (la carretilla del refugio) | ¿Matrícula de la carretilla? | CA-30 | S |
-| 7 | Mateo (el columpio de Amargura) | ¿Cómo está el otro columpio? | Vacío | E |
-| — | Enigma final | Palabra con los 7 pedazos | EXPRESS (u ORIENT EXPRESS) | |
+| # | Guardián (mural) | Acertijo (resumen) | Respuesta | Letra |
+|---|------------------|--------------------|-----------|-------|
+| 1 | Las palomas del horno | Mensajeras en fila sobre un hilo: ¿cuántas somos? | 5 | S |
+| 2 | Tomás (la regadera del Tornajo) | Casa de la huerta valenciana y nombre del azulejo | Barraca | R |
+| 3 | Pablo (el pescador de la ventana) | Tengo hilo y no coso… y en el bar llego fría | Caña | E |
+| 4 | Carbonilla (el gato del mirador) | Patas y no ando, respaldo y no duermo | Banco | X |
+| 5 | Hollín (las bicis de las cruces) | Siete vidas y ninguna prisa | Gato | P |
+| 6 | Lucía (la carretilla del refugio) | Sin motor pero matriculada | CA-30 | S |
+| 7 | Mateo (el columpio de Amargura) | Mi hermano lleva a Mateo; yo a nadie | Vacío o roto | E |
+| — | Enigma final | Segunda palabra del nombre del tren | EXPRESS (u ORIENT EXPRESS) | |
 
 Pinceladas escondidas en la historia: reloj de bolsillo, maletas con etiquetas, silbido, vapor, luces en fila,
 «de donde se pone el sol a donde sale» (Oriente), Carbonilla y Hollín (carbón de locomotora), el botón con la W
 (Wagons-Lits), el traqueteo que te mece de noche y el «hotel que se podía mover».
+
+El botón **Ir al andén** (bajo el billete) abre la ubicación del vagón en Google Maps. Para afinar el punto exacto, cambia `enlaceAnden` en `js/estaciones.js`.
 
 ## Atajos para probar (solo tú)
 
