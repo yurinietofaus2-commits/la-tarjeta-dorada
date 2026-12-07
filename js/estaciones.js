@@ -191,5 +191,5 @@ const FINAL = {
     "Aquel coche cama nunca volvió a moverse. Sigue en la calle Molino, y en la puerta del compartimento 7 cuelga desde entonces una tarjeta que dice «Reservado». Nadie en el pueblo supo nunca para quién…",
     "Hasta hoy. Estaba reservado para nosotros.",
   ],
-  firmaFinal: "Te espero a bordo.",
+  firmaFinal: "¡Aventureros al tren!",
 };
