@@ -1,0 +1,9 @@
+{
+  "name": "La tarjeta dorada · Casas Altas",
+  "short_name": "La tarjeta dorada",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1a33",
+  "theme_color": "#0d1a33",
+  "lang": "es"
+}

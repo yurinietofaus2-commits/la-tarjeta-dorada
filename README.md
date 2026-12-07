@@ -1,0 +1,47 @@
+# La tarjeta dorada ✉️
+
+Gymkhana por los 7 micromurales de **Callejearte** (Conse Art) en Casas Altas.
+Los niños y animales de los murales son los guardianes de una tarjeta dorada rota en 7 pedazos.
+El nombre del tren **no aparece hasta la pantalla final**, donde se revela el billete:
+una noche en el vagón de lujo del Orient Express.
+
+## Publicarlo en GitHub Pages (5 minutos)
+
+1. Crea un repositorio en GitHub con un nombre que no destripe nada (por ejemplo `la-tarjeta-dorada`).
+2. **Add file → Upload files** y arrastra todo el contenido de esta carpeta
+   (`index.html`, `sw.js`, `manifest.webmanifest`, `README.md` y las carpetas `css`, `js` e `img`). **Commit changes**.
+3. **Settings → Pages** → *Deploy from a branch* → rama `main`, carpeta `/ (root)` → **Save**.
+4. En 1-2 minutos estará en `https://TU-USUARIO.github.io/la-tarjeta-dorada/`.
+
+> Si el repositorio es público, cualquiera puede leer el código (incluidas las respuestas y la sorpresa final).
+> Natalia no lo verá a menos que se ponga a curiosear el código fuente desde el móvil.
+
+## Cambiar textos, respuestas u orden
+
+Todo está en **`js/estaciones.js`**. Para cambiar el orden, mueve los bloques `{ ... }` de `PARADAS`
+(cada uno lleva su letra; las 7 juntas siempre forman EXPRESS). Recomendado: dejar a Mateo y los columpios para el final.
+
+## Chuleta del organizador
+
+| # | Guardián (mural) | Pregunta | Respuesta | Letra |
+|---|------------------|----------|-----------|-------|
+| 1 | Las palomas del horno | ¿Cuántas palomas en el cable? | 5 | S |
+| 2 | Tomás (la regadera del Tornajo) | ¿Nombre de la calle? | Barraca | R |
+| 3 | Pablo (el pescador de la ventana) | ¿Con qué pesca? | Caña | E |
+| 4 | Carbonilla (el gato del mirador) | ¿Junto a qué está? | Banco | X |
+| 5 | Hollín (las bicis de las cruces) | ¿Qué animal va en el sillín? | Gato | P |
+| 6 | Lucía (la carretilla del refugio) | ¿Matrícula de la carretilla? | CA-30 | S |
+| 7 | Mateo (el columpio de Amargura) | ¿Cómo está el otro columpio? | Vacío | E |
+| — | Enigma final | Palabra con los 7 pedazos | EXPRESS (u ORIENT EXPRESS) | |
+
+Pinceladas escondidas en la historia: reloj de bolsillo, maletas con etiquetas, silbido, vapor, luces en fila,
+«de donde se pone el sol a donde sale» (Oriente), Carbonilla y Hollín (carbón de locomotora), el botón con la W
+(Wagons-Lits), el traqueteo que te mece de noche y el «hotel que se podía mover».
+
+## Atajos para probar (solo tú)
+
+- `?parada=4` salta a la parada 4 · `?final` muestra el billete · `?reset` borra el progreso
+  (hazlo **antes** de dárselo si lo has probado en su móvil).
+
+El progreso se guarda en el móvil y, una vez abierta con cobertura, la web funciona sin conexión.
+Ilustraciones generadas con Gemini.
