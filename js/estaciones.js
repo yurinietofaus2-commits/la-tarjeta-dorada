@@ -21,8 +21,7 @@ const CONFIG = {
   destino: "Vagón Orient Express · Calle Molino · Casas Altas",
   firma: "El Viajero",
   // Botón "Ir al andén" bajo el billete: enlace a la ubicación del vagón.
-  // Si quieres el punto exacto, abre Google Maps, pulsa sobre el vagón, "Compartir" y pega aquí el enlace.
-  enlaceAnden: "https://www.google.com/maps/search/?api=1&query=Vag%C3%B3n+Orient+Express+Calle+Molino+Casas+Altas+Valencia",
+  enlaceAnden: "https://www.google.com/maps/place/Orient+Express,+Vag%C3%B3n+de+tren/@40.0397219,-1.260693,17z/data=!4m6!3m5!1s0xd5dff0c6693214f:0x97b64c61dabdb6d2!8m2!3d40.0397219!4d-1.260693",
   palabraFinal: "EXPRESS",
   // Otras formas aceptadas en el enigma final
   palabraFinalAlternativas: ["ORIENT EXPRESS", "EL ORIENT EXPRESS", "EXPRESO", "ORIENTE EXPRESS", "ORIENT EXPRESO"],
