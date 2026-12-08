@@ -12,6 +12,8 @@
    · "respuestas": lista de respuestas válidas. No importan mayúsculas,
      tildes ni espacios de más.
    · "contiene: true": basta con que lo que escriba CONTENGA una respuesta.
+   · "ubicacion": [latitud, longitud] del mural. El botón "Cómo llegar" abre
+     Google Maps con la ruta a pie hasta ese punto.
    ===================================================================== */
 
 const CONFIG = {
@@ -43,6 +45,7 @@ const INTRO = {
 const PARADAS = [
   {
     id: "bicis",
+    ubicacion: [40.0424255, -1.2651199],
     letra: "P",
     imagen: "img/bicis.jpg",
     titulo: "Hollín y las bicis",
@@ -60,6 +63,7 @@ const PARADAS = [
   },
   {
     id: "gato-mirador",
+    ubicacion: [40.0421184, -1.2654981],
     letra: "X",
     imagen: "img/gato.jpg",
     titulo: "Carbonilla, el gato del mirador",
@@ -77,6 +81,7 @@ const PARADAS = [
   },
   {
     id: "columpio",
+    ubicacion: [40.0396849, -1.2634713],
     letra: "E",
     imagen: "img/columpio.jpg",
     titulo: "Mateo y los columpios",
@@ -94,6 +99,7 @@ const PARADAS = [
   },
   {
     id: "regadera",
+    ubicacion: [40.039254, -1.2634368],
     letra: "R",
     imagen: "img/regadera.jpg",
     titulo: "Tomás y la regadera",
@@ -111,6 +117,7 @@ const PARADAS = [
   },
   {
     id: "carretilla",
+    ubicacion: [40.0380062, -1.2634106],
     letra: "S",
     imagen: "img/carretilla.jpg",
     titulo: "Lucía y la carretilla",
@@ -128,6 +135,7 @@ const PARADAS = [
   },
   {
     id: "palomas",
+    ubicacion: [40.0395313, -1.2617436],
     letra: "S",
     imagen: "img/palomas.jpg",
     titulo: "Las palomas del horno",
@@ -145,6 +153,7 @@ const PARADAS = [
   },
   {
     id: "pescador",
+    ubicacion: [40.0403977, -1.2607791],
     letra: "E",
     imagen: "img/pescador.jpg",
     titulo: "Pablo, el pescador de la ventana",

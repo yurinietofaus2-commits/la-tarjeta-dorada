@@ -104,6 +104,11 @@
     $("parada-img").src = p.imagen;
     $("parada-relato").textContent = p.relato;
     $("parada-pista").textContent = p.pista;
+    const ub = $("btn-ubicacion");
+    if (p.ubicacion) {
+      ub.href = "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + p.ubicacion.join(",");
+      ub.classList.remove("oculto");
+    } else ub.classList.add("oculto");
     $("parada-ayuda").textContent = p.ayuda;
     const vista = !!estado.ayudas[p.id];
     $("parada-ayuda").classList.toggle("oculto", !vista);
