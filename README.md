@@ -19,20 +19,22 @@ una noche en el vagón de lujo del Orient Express.
 ## Cambiar textos, respuestas u orden
 
 Todo está en **`js/estaciones.js`**. Para cambiar el orden, mueve los bloques `{ ... }` de `PARADAS`
-(cada uno lleva su letra; las 7 juntas siempre forman EXPRESS). Recomendado: dejar a Mateo y los columpios para el final.
+(cada uno lleva su letra; las 7 juntas siempre forman EXPRESS). El orden actual es el más corto; si lo cambias, revisa las frases finales de cada revelación, que enlazan con el siguiente guardián.
 
 ## Chuleta del organizador
 
-| # | Guardián (mural) | Acertijo (resumen) | Respuesta | Letra |
-|---|------------------|--------------------|-----------|-------|
-| 1 | Las palomas del horno | Mensajeras en fila sobre un hilo: ¿cuántas somos? | 5 | S |
-| 2 | Tomás (la regadera del Tornajo) | Casa de la huerta valenciana y nombre del azulejo | Barraca | R |
-| 3 | Pablo (el pescador de la ventana) | Tengo hilo y no coso… y en el bar llego fría | Caña | E |
-| 4 | Carbonilla (el gato del mirador) | Patas y no ando, respaldo y no duermo | Banco | X |
-| 5 | Hollín (las bicis de las cruces) | Siete vidas y ninguna prisa | Gato | P |
-| 6 | Lucía (la carretilla del refugio) | Sin motor pero matriculada | CA-30 | S |
-| 7 | Mateo (el columpio de Amargura) | Mi hermano lleva a Mateo; yo a nadie | Vacío o roto | E |
-| — | Enigma final | Segunda palabra del nombre del tren | EXPRESS (u ORIENT EXPRESS) | |
+Orden optimizado (≈1 km en línea recta, acaba a unos pasos del vagón):
+
+| # | Guardián (mural) | Dónde | Respuesta | Letra |
+|---|------------------|-------|-----------|-------|
+| 1 | Hollín (la bici de las cruces) | Zona de las cruces, al norte | Gato | P |
+| 2 | Carbonilla (el gato del mirador) | A ~50 m de las bicis | Banco | X |
+| 3 | Mateo (el columpio de Amargura) | C. de Amargura, 22A | Vacío o roto | E |
+| 4 | Tomás (la regadera del Tornajo) | C. Barraca, 4 | Barraca | R |
+| 5 | Lucía (la carretilla del refugio) | Refugio de la Guerra Civil, C. Hondiguero | CA-30 | S |
+| 6 | Las palomas del horno | Centro de Interpretación del Pan, C. Molino, 7 | 5 | S |
+| 7 | Pablo (el pescador de la ventana) | C. Lavadero, junto al lavadero de La Poza | Caña | E |
+| — | Enigma final | | EXPRESS (u ORIENT EXPRESS) | |
 
 Pinceladas escondidas en la historia: reloj de bolsillo, maletas con etiquetas, silbido, vapor, luces en fila,
 «de donde se pone el sol a donde sale» (Oriente), Carbonilla y Hollín (carbón de locomotora), el botón con la W
