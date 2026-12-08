@@ -105,7 +105,7 @@
     $("parada-relato").textContent = p.relato;
     $("parada-pista").textContent = p.pista;
     const ub = $("btn-ubicacion");
-    if (p.ubicacion) {
+    if (!ub) {} else if (p.ubicacion) {
       ub.href = "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + p.ubicacion.join(",");
       ub.classList.remove("oculto");
     } else ub.classList.add("oculto");
