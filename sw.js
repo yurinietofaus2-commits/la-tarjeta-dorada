@@ -1,5 +1,5 @@
 // Guarda el juego en el móvil para que funcione aunque falle la cobertura en el pueblo.
-const CACHE = "tarjeta-dorada-v4";
+const CACHE = "tarjeta-dorada-v5";
 const ARCHIVOS = ["./", "index.html", "css/estilo.css", "js/estaciones.js", "js/juego.js", "manifest.webmanifest",
   "img/portada.jpg", "img/palomas.jpg", "img/regadera.jpg", "img/pescador.jpg", "img/gato.jpg",
   "img/bicis.jpg", "img/carretilla.jpg", "img/columpio.jpg", "img/final.jpg", "img/vagon.jpg", "img/billete.webp"];
