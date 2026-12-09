@@ -74,7 +74,7 @@
     if (fase === "acierto") pintarAcierto();
     if (fase === "enigma") pintarEnigma();
     if (fase === "final") pintarFinal();
-    if (typeof sonar === "function") { try { if (fase === "final" && final) { final.currentTime = 0; } if (!document.hidden) sonar(); } catch (e) {} }
+    if (typeof sonar === "function") { try { if (fase === "final" && final) { final.currentTime = 0; } if (!document.hidden) sonar(); pintarBotonMusica(); } catch (e) {} }
   }
 
   function pintarIntro() {
@@ -253,13 +253,17 @@
 
   function silenciar() { [ambiente, final].forEach((a) => a && a.pause()); }
 
+  function sonando() { return (ambiente && !ambiente.paused) || (final && !final.paused); }
   function pintarBotonMusica() {
     if (!btnMusica) return;
-    btnMusica.classList.remove("oculto");
+    // Solo se ve si la música suena o si ya ha empezado la búsqueda (para poder reactivarla)
+    btnMusica.classList.toggle("oculto", !(sonando() || estado.fase !== "intro"));
     btnMusica.textContent = musicaActiva ? "🔊" : "🔇";
     btnMusica.classList.toggle("silencio", !musicaActiva);
     btnMusica.setAttribute("aria-label", musicaActiva ? "Silenciar música" : "Activar música");
   }
+
+  [ambiente, final].forEach((au) => au && ["playing", "pause", "ended"].forEach((ev) => au.addEventListener(ev, pintarBotonMusica)));
 
   if (btnMusica) btnMusica.addEventListener("click", (e) => {
     e.stopPropagation();
