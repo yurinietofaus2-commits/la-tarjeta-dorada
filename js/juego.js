@@ -21,6 +21,7 @@
   function reiniciar() {
     try { localStorage.removeItem(CLAVE); } catch (e) {}
     estado = { fase: "intro", parada: 0, ayudas: {} };
+    try { if (final) { final.pause(); final.currentTime = 0; } } catch (e) {}
     mostrar("intro");
   }
 
@@ -73,6 +74,7 @@
     if (fase === "acierto") pintarAcierto();
     if (fase === "enigma") pintarEnigma();
     if (fase === "final") pintarFinal();
+    if (typeof sonar === "function") { try { if (fase === "final" && final) { final.currentTime = 0; } if (!document.hidden) sonar(); } catch (e) {} }
   }
 
   function pintarIntro() {
@@ -212,6 +214,69 @@
     confirmando = true;
     e.target.textContent = "¿Seguro? Pulsa otra vez para borrar el progreso";
     setTimeout(() => { confirmando = false; e.target.textContent = "Volver a empezar"; }, 4000);
+  });
+
+
+  // ---------- Música ----------
+  const ambiente = $("musica-ambiente");
+  const final = $("musica-final");
+  const btnMusica = $("btn-musica");
+  const CLAVE_MUSICA = "tarjeta-dorada-musica";
+  let musicaActiva = true;
+  try { musicaActiva = localStorage.getItem(CLAVE_MUSICA) !== "off"; } catch (e) {}
+  if (ambiente) ambiente.volume = 0.45;
+  if (final) final.volume = 0.8;
+
+  function pistaActual() { return estado.fase === "final" ? final : ambiente; }
+
+  function fundir(audio, hasta, ms, alTerminar) {
+    if (!audio) return;
+    const desde = audio.volume, pasos = 20; let n = 0;
+    clearInterval(audio._fade);
+    audio._fade = setInterval(() => {
+      n++; audio.volume = Math.max(0, Math.min(1, desde + (hasta - desde) * (n / pasos)));
+      if (n >= pasos) { clearInterval(audio._fade); if (alTerminar) alTerminar(); }
+    }, ms / pasos);
+  }
+
+  function sonar() {
+    if (!musicaActiva || !ambiente || !final) return;
+    const p = pistaActual(), otra = p === final ? ambiente : final;
+    if (!otra.paused) fundir(otra, 0, 1200, () => otra.pause());
+    if (p.paused) {
+      if (p === final && p.ended) return;
+      p.volume = 0; const obj = p === final ? 0.8 : 0.45;
+      const pr = p.play(); if (pr && pr.catch) pr.catch(() => {});
+      fundir(p, obj, p === final ? 400 : 1500);
+    }
+  }
+
+  function silenciar() { [ambiente, final].forEach((a) => a && a.pause()); }
+
+  function pintarBotonMusica() {
+    if (!btnMusica) return;
+    btnMusica.classList.remove("oculto");
+    btnMusica.textContent = musicaActiva ? "🔊" : "🔇";
+    btnMusica.classList.toggle("silencio", !musicaActiva);
+    btnMusica.setAttribute("aria-label", musicaActiva ? "Silenciar música" : "Activar música");
+  }
+
+  if (btnMusica) btnMusica.addEventListener("click", (e) => {
+    e.stopPropagation();
+    musicaActiva = !musicaActiva;
+    try { localStorage.setItem(CLAVE_MUSICA, musicaActiva ? "on" : "off"); } catch (er) {}
+    pintarBotonMusica();
+    if (musicaActiva) { if (final && estado.fase === "final") final.currentTime = 0; sonar(); } else silenciar();
+  });
+
+  // El navegador solo deja sonar audio tras un toque: arrancamos en la primera interacción
+  document.addEventListener("pointerdown", function primerToque() {
+    pintarBotonMusica(); sonar();
+  }, { once: true, capture: true });
+
+  // Pausa al cambiar de app o bloquear el móvil; sigue al volver
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) silenciar(); else if (musicaActiva && pistaActual() === ambiente) sonar();
   });
 
   // ---------- Humo de locomotora ----------
