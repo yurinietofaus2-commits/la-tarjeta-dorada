@@ -60,6 +60,23 @@
       <div class="jugadores" id="jugadores"></div>
     </section>
 
+    <!-- Salida -->
+    <style>
+      .salida { text-align: center; padding-top: 9vh; }
+      .reglas { text-align: left; margin: 22px auto 26px; padding: 16px 18px; border: 1px solid var(--linea); border-radius: 16px; background: rgba(19,19,31,.8); max-width: 440px; }
+      .reglas li { margin: 6px 0; color: var(--perla); }
+      .reglas b { color: var(--champan2); }
+      .btn-salida { width: 100%; max-width: 440px; min-height: 60px; font-size: 19px; border-radius: 16px; }
+      .reloj-grande { font: 500 64px/1 "Bodoni Moda", serif; color: var(--champan2); margin: 18px 0 0; font-variant-numeric: tabular-nums; }
+    </style>
+    <section id="pantalla-salida" class="salida oculto">
+      <p class="kicker">Reto cocina · Nochevieja</p>
+      <h1 id="hola">Hola</h1>
+      <div class="reloj-grande" id="reloj-salida">15:00</div>
+      <ul class="reglas" id="reglas"></ul>
+      <button class="btn btn-oro btn-salida" id="btn-salida" type="button">🛒 ¡A por los ingredientes!</button>
+    </section>
+
     <!-- Lista -->
     <style>
       .cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -67,6 +84,12 @@
       .cuenta { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 16px; padding: 7px 13px; border-radius: 999px;
         border: 1px solid var(--linea); color: var(--champan2); font-size: 14px; background: rgba(217,179,108,.06); }
       .cuenta b { font-weight: 600; font-variant-numeric: tabular-nums; }
+      .reloj { position: sticky; top: 0; z-index: 15; margin: 8px -16px 10px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        background: rgba(8,8,15,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+      .reloj .tiempo { font: 500 30px/1 "Bodoni Moda", serif; color: var(--champan2); font-variant-numeric: tabular-nums; }
+      .reloj.poco .tiempo { color: var(--vino); }
+      .reloj.fin .tiempo { color: var(--suave); }
+      .reloj small { color: var(--suave); font-size: 13px; text-align: right; }
       .marcador { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
       .dato { border: 1px solid var(--linea); border-radius: 14px; padding: 10px 6px; text-align: center; background: rgba(19,19,31,.75); }
       .dato b { display: block; font: 500 28px "Bodoni Moda", serif; color: var(--champan2); line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -119,6 +142,7 @@
         </div>
         <button class="yo" id="btn-yo" type="button"></button>
       </div>
+      <div class="reloj" id="reloj" role="timer"></div>
       <div class="cuenta" id="cuenta" aria-live="off"></div>
       <div class="marcador" aria-live="polite">
         <div class="dato"><b id="n-mios">0</b><span>Tuyos</span></div>
@@ -139,7 +163,7 @@
     <style>
       .pie { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(8,8,15,.96) 38%); z-index: 20; }
       .pie .btn { width: 100%; max-width: 620px; display: block; margin: 0 auto; font-size: 16px; min-height: 52px; border-radius: 14px; }
-      .toast { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translate(-50%, calc(-100% - 60px)); visibility: hidden; background: var(--champan2); color: var(--noche);
+      .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 66px); transform: translate(-50%, calc(-100% - 60px)); visibility: hidden; background: var(--champan2); color: var(--noche);
         padding: 12px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); font-weight: 600; z-index: 50; transition: transform .35s, visibility .35s; max-width: 92vw; text-align: center; }
       .toast.ver { transform: translate(-50%, 0); visibility: visible; }
       .toast.error { background: #f3d6d3; color: #7c2721; }
@@ -159,7 +183,7 @@
     const CLAVE = "reto-cocina-jugador";
     const $ = (id) => document.getElementById(id);
     let yo = ""; try { yo = localStorage.getItem(CLAVE) || ""; } catch (e) {}
-    let datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
+    let desfase = 0, avisadoFin = false, pintado = false, datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
     const TXT_REVELAR = "🥂 Revelar lo que ha comprado cada uno";
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -188,11 +212,42 @@
     async function cargar() {
       try {
         const d = await pedir();
-        if (d && d.items) { datos = d; $("aviso").classList.add("oculto"); pintar(); }
+        if (d && d.items) { recibir(d); $("aviso").classList.add("oculto"); pintar(); }
       } catch (e) { if (!datos) aviso("No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…"); }
     }
 
+    function recibir(d) { datos = d; if (d.ahora) desfase = d.ahora - Date.now(); }
+    const ahora = () => Date.now() + desfase;
+    const fin = (j) => (datos.inicios && datos.inicios[j] ? datos.inicios[j] + datos.minutos * 60000 : 0);
+    const restante = (j) => (fin(j) ? Math.max(0, fin(j) - ahora()) : null);
+    const mmss = (ms) => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    const sinTiempo = () => restante(yo) === 0;
+    const mitadDe = (g) => Math.ceil(datos.items.filter((i) => i.plato === g).length / 2);
+
+    function pintarSalida() {
+      ["pantalla-quien", "pantalla-lista", "pie"].forEach((k) => $(k).classList.add("oculto")); $("pantalla-salida").classList.remove("oculto");
+      const otro = datos.jugadores.find((n) => n !== yo) || "el otro";
+      $("hola").innerHTML = "Hola, <em>" + esc(yo) + "</em>";
+      $("reloj-salida").textContent = mmss(datos.minutos * 60000);
+      $("reglas").innerHTML = `<li>Tienes <b>${datos.minutos} minutos</b> para hacer tu compra.</li>
+        <li>De cada plato te quedas <b>la mitad</b> de los huecos; la otra mitad es de ${esc(otro)}.</li>
+        <li>Al coger un hueco escribe <b>qué has comprado</b>. ${esc(otro)} no lo verá hasta el final.</li>
+        <li>La <b>proteína</b> del entrante y la del principal no pueden ser del mismo.</li>
+        <li>Cuando se acabe el tiempo, la lista se cierra.</li>`;
+    }
+
+    function tic() {
+      if (!datos || !yo || $("pantalla-lista").classList.contains("oculto")) return;
+      const r = restante(yo), el = $("reloj"), otro = datos.jugadores.find((n) => n !== yo) || "";
+      const ro = restante(otro);
+      const deOtro = ro === null ? `${esc(otro)} aún no ha salido` : ro === 0 ? `${esc(otro)} ya ha terminado` : `${esc(otro)}: ${mmss(ro)}`;
+      el.className = "reloj" + (r === 0 ? " fin" : r < 120000 ? " poco" : "");
+      el.innerHTML = `<span class="tiempo">${r === 0 ? "⏱ Tiempo" : "⏱ " + mmss(r)}</span><small>${r === 0 ? "Se acabó tu compra<br>" : ""}${deOtro}</small>`;
+      if (r === 0 && !avisadoFin) { avisadoFin = true; abierto = null; toast("⏱ ¡Se acabó el tiempo! Lista cerrada"); pintar(); }
+    }
+
     function pintarQuien() {
+      $("pantalla-salida").classList.add("oculto");
       $("pantalla-quien").classList.remove("oculto"); $("pantalla-lista").classList.add("oculto"); $("pie").classList.add("oculto");
       const nombres = (datos && datos.jugadores) || [];
       $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador" data-n="${esc(n)}" type="button">${esc(n)}</button>`).join("") || '<p class="vacio">Cargando…</p>';
@@ -201,7 +256,9 @@
     function pintar() {
       if (!datos) return;
       if (!yo || !datos.jugadores.includes(yo)) return pintarQuien();
-      $("pantalla-quien").classList.add("oculto"); $("pantalla-lista").classList.remove("oculto");
+      if (!fin(yo)) return pintarSalida();
+      $("pantalla-quien").classList.add("oculto"); $("pantalla-salida").classList.add("oculto"); $("pantalla-lista").classList.remove("oculto");
+      if (!pintado) { avisadoFin = sinTiempo(); pintado = true; }
       const otro = datos.jugadores.find((n) => n !== yo) || "el otro";
       const items = datos.items, porId = Object.fromEntries(items.map((i) => [i.id, i]));
       const mios = items.filter((i) => i.por === yo).length, suyos = items.filter((i) => i.por && i.por !== yo).length;
@@ -218,8 +275,9 @@
         const del = items.filter((i) => i.plato === g), vis = del.filter(pasa);
         if (!vis.length) continue;
         const ic = GRUPOS[g] ? GRUPOS[g][0] : "✦";
-        html += `<h2 class="plato"><span>${ic} ${esc(nombreGrupo(g))}</span><small>${del.filter((i) => i.por).length}/${del.length} cogidos</small></h2>`;
-        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado])).join("");
+        const misG = del.filter((i) => i.por === yo).length;
+        html += `<h2 class="plato"><span>${ic} ${esc(nombreGrupo(g))}</span><small>Tuyos ${misG}/${mitadDe(g)} · ${del.filter((i) => i.por).length}/${del.length} cogidos</small></h2>`;
+        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado], misG >= mitadDe(g))).join("");
       }
       $("lista").innerHTML = html || '<p class="vacio">No hay nada en este filtro.</p>';
 
@@ -230,17 +288,22 @@
         }
         anteriores[i.id] = i.por;
       });
+      tic();
       if (reveladoAntes === false && datos.revelado) fuegos();
       reveladoAntes = datos.revelado;
       $("pie").classList.toggle("oculto", !(datos.ocultar && !datos.revelado) || !(mios + suyos));
       if (abierto) { const inp = document.querySelector(`[data-id="${CSS.escape(abierto)}"] input`); if (inp && !inp._foco) { inp.focus(); inp._foco = true; } }
     }
 
-    function tarjeta(i, otro, pareja) {
+    function tarjeta(i, otro, pareja, lleno) {
       const cab = `<div class="hueco">${esc(i.hueco)}</div><div class="pista">${esc(i.pista)}</div>`;
-      const bloqueado = !i.por && pareja && pareja.por === yo;
+      const cerrado = sinTiempo();
+      const porPareja = !i.por && pareja && pareja.por === yo;
+      const bloqueado = !i.por && (porPareja || lleno || cerrado);
       let liga = "";
-      if (pareja && !i.por) {
+      if (!i.por && cerrado) liga = `<div class="liga">⏱ Tiempo agotado</div>`;
+      else if (!i.por && lleno && !porPareja) liga = `<div class="liga">✓ Ya tienes tu mitad de este plato: el resto es para ${esc(otro)}.</div>`;
+      else if (pareja && !i.por) {
         liga = bloqueado
           ? `<div class="liga">🔗 Ya tienes la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: esta le toca a ${esc(otro)}.</div>`
           : `<div class="liga">🔗 Va ligada a la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: quien coja una, deja la otra.</div>`;
@@ -262,7 +325,7 @@
       if (i.por === yo) {
         return `<article class="item mio" data-id="${esc(i.id)}">${cab}<div class="estado">
           <div><span class="sello mio">★ Tuyo</span> <span class="que">${esc(i.que)}</span></div>
-          <div class="acciones"><button class="btn btn-sec" type="button" data-cambiar="${esc(i.id)}">Cambiar</button>
+          <div class="acciones${sinTiempo() ? " oculto" : ""}"><button class="btn btn-sec" type="button" data-cambiar="${esc(i.id)}">Cambiar</button>
           <button class="btn btn-sec" type="button" data-soltar="${esc(i.id)}">Soltar</button></div></div></article>`;
       }
       const que = i.que ? `<span class="que">${esc(i.que)}</span>` : `<span class="que secreto">🤫 secreto hasta las doce</span>`;
@@ -274,7 +337,7 @@
       document.querySelectorAll(".btn").forEach((b) => (b.disabled = true));
       try {
         const d = await pedir(cuerpo);
-        if (d.items) datos = d;
+        if (d.items) recibir(d);
         if (d.ok) { abierto = null; if (ok) toast(ok); } else toast(d.error || "Algo ha fallado", true);
       } catch (e) { toast("Sin conexión. Inténtalo otra vez.", true); }
       ocupado = false; document.querySelectorAll(".btn").forEach((b) => (b.disabled = false)); pintar();
@@ -303,7 +366,8 @@
 
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
-      if (t.dataset.n) { yo = t.dataset.n; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; return pintar(); }
+      if (t.dataset.n) { yo = t.dataset.n; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; pintado = false; return pintar(); }
+      if (t.id === "btn-salida") return enviar({ accion: "empezar" }, "¡Corre! Tienes " + datos.minutos + " minutos 🛒");
       if (t.id === "btn-yo") { yo = ""; try { localStorage.removeItem(CLAVE); } catch (er) {} return pintarQuien(); }
       if (t.dataset.f) { filtro = t.dataset.f; document.querySelectorAll(".filtro").forEach((b) => b.classList.toggle("activo", b === t)); return pintar(); }
       if (t.dataset.coger || t.dataset.cambiar) { abierto = t.dataset.coger || t.dataset.cambiar; return pintar(); }
@@ -326,6 +390,7 @@
     cargar();
     setInterval(() => { if (!document.hidden && !ocupado && !abierto) cargar(); }, 4000);
     setInterval(() => { if (datos) cuenta(); }, 30000);
+    setInterval(tic, 1000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
   }
   </script>
