@@ -3,102 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0d1a33">
+  <meta name="theme-color" content="#08080f">
   <meta name="robots" content="noindex, nofollow">
-  <title>Reto cocina · La lista</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🍳</text></svg>">
+  <title>Cena de Nochevieja · Reto cocina</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* VOICE juguetona y elegante · IDEA la libreta de comandas de un restaurante art déco
-       PICTURE la lista misma, con sellos de "cogido" · COLOUR azul marino, oro y crema · TYPE Playfair + Inter */
-    :root { --azul:#0d1a33; --azul2:#16284d; --oro:#c9a24a; --oro2:#e8cf8f; --papel:#f6eedc; --tinta:#2b2116; --rojo:#a33a2c; --verde:#2f6b4f; --gris:#8a7e6a; }
+    /* VOICE festiva y cómplice · IDEA la invitación a una cena a medianoche
+       PICTURE copas, destellos y fuegos al revelar · COLOUR negro medianoche y champán · TYPE Bodoni Moda + Jost */
+    :root { --noche:#08080f; --noche2:#13131f; --linea:rgba(217,179,108,.28); --champan:#d9b36c; --champan2:#f2dfb0;
+      --perla:#efe9dc; --suave:#a8a298; --plata:#c9cdd6; --vino:#c0605a; }
     * { box-sizing: border-box; min-width: 0; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; min-height: 100dvh; background: radial-gradient(ellipse at top, #1b2d55, var(--azul) 60%); color: var(--papel);
-      font: 16px/1.45 Inter, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    .app { max-width: 620px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 14px max(90px, env(safe-area-inset-bottom)); }
-    h1 { font: 700 34px/1.05 "Playfair Display", Georgia, serif; color: var(--oro2); margin: 6px 0 2px; text-wrap: balance; }
-    .sub { font: italic 600 18px "Cormorant Garamond", Georgia, serif; color: var(--oro); margin: 0 0 14px; }
+    body { margin: 0; min-height: 100dvh; color: var(--perla); font: 16px/1.5 Jost, system-ui, sans-serif; -webkit-tap-highlight-color: transparent;
+      background:
+        radial-gradient(1px 1px at 12% 18%, rgba(242,223,176,.7), transparent 60%),
+        radial-gradient(1px 1px at 78% 9%, rgba(242,223,176,.55), transparent 60%),
+        radial-gradient(1.5px 1.5px at 62% 31%, rgba(242,223,176,.45), transparent 60%),
+        radial-gradient(1px 1px at 33% 52%, rgba(201,205,214,.45), transparent 60%),
+        radial-gradient(1px 1px at 88% 64%, rgba(242,223,176,.4), transparent 60%),
+        radial-gradient(1.5px 1.5px at 7% 81%, rgba(201,205,214,.35), transparent 60%),
+        radial-gradient(ellipse 120% 60% at 50% -10%, #23203a, transparent 70%),
+        var(--noche);
+      background-attachment: fixed; }
+    .app { max-width: 620px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px max(100px, env(safe-area-inset-bottom)); }
+    .kicker { font: 500 12px Jost, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--champan); margin: 0; }
+    h1 { font: 500 38px/1.02 "Bodoni Moda", Georgia, serif; color: var(--champan2); margin: 6px 0 4px; text-wrap: balance; }
+    h1 em { font-style: italic; color: var(--champan); }
+    .sub { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
     button { font: inherit; cursor: pointer; }
     .oculto { display: none !important; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
+  <canvas id="fuegos" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
   <main class="app">
     <!-- ¿Quién eres? -->
     <style>
-      .quien { text-align: center; padding-top: 12vh; }
-      .quien p { font: 600 20px "Cormorant Garamond", serif; }
-      .jugadores { display: grid; gap: 14px; margin-top: 22px; }
-      .jugador { padding: 18px; border-radius: 14px; border: 1px solid var(--oro); background: var(--azul2); color: var(--oro2);
-        font: 700 24px "Playfair Display", serif; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      .quien { text-align: center; padding-top: 11vh; }
+      .copas { font-size: 44px; margin-bottom: 8px; }
+      .quien .pregunta { font: italic 500 22px "Bodoni Moda", serif; color: var(--perla); margin-top: 26px; }
+      .jugadores { display: grid; gap: 12px; margin-top: 16px; }
+      .jugador { padding: 18px; border-radius: 16px; border: 1px solid var(--champan); background: linear-gradient(180deg, rgba(217,179,108,.12), rgba(217,179,108,.03));
+        color: var(--champan2); font: 500 26px "Bodoni Moda", serif; }
       .jugador:active { transform: scale(.98); }
     </style>
     <section id="pantalla-quien" class="quien oculto">
-      <h1>Reto cocina</h1>
-      <p class="sub">Cada uno compra sus huecos. Nadie repite.</p>
-      <p>¿Quién eres?</p>
+      <div class="copas" aria-hidden="true">🥂</div>
+      <p class="kicker">Reto cocina · Nochevieja</p>
+      <h1>La cena de <em>las doce</em></h1>
+      <p class="sub">Cada uno compra sus huecos y nadie sabe lo del otro hasta el final.</p>
+      <p class="pregunta">¿Quién eres?</p>
       <div class="jugadores" id="jugadores"></div>
     </section>
 
     <!-- Lista -->
     <style>
       .cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-      .yo { font-size: 13px; color: var(--oro2); background: none; border: 1px solid rgba(201,162,74,.5); border-radius: 999px; padding: 6px 12px; white-space: nowrap; margin-top: 10px; }
-      .marcador { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 6px 0 14px; }
-      .dato { background: var(--azul2); border: 1px solid rgba(201,162,74,.35); border-radius: 12px; padding: 10px; text-align: center; }
-      .dato b { display: block; font: 700 26px "Playfair Display", serif; color: var(--oro2); line-height: 1.1; }
-      .dato span { font-size: 12px; color: #cfc4ad; }
-      .barra { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; display: flex; margin-bottom: 14px; }
+      .yo { font-size: 13px; color: var(--champan2); background: none; border: 1px solid var(--linea); border-radius: 999px; padding: 7px 12px; white-space: nowrap; margin-top: 2px; min-height: 36px; }
+      .cuenta { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 16px; padding: 7px 13px; border-radius: 999px;
+        border: 1px solid var(--linea); color: var(--champan2); font-size: 14px; background: rgba(217,179,108,.06); }
+      .cuenta b { font-weight: 600; font-variant-numeric: tabular-nums; }
+      .marcador { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+      .dato { border: 1px solid var(--linea); border-radius: 14px; padding: 10px 6px; text-align: center; background: rgba(19,19,31,.75); }
+      .dato b { display: block; font: 500 28px "Bodoni Moda", serif; color: var(--champan2); line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .dato span { font-size: 12px; color: var(--suave); }
+      .barra { height: 4px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; display: flex; margin-bottom: 14px; }
       .barra i { display: block; height: 100%; transition: width .4s; }
-      .barra .b1 { background: var(--oro); } .barra .b2 { background: #6fa3c9; }
-      .filtros { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
-      .filtro { flex: none; border: 1px solid rgba(201,162,74,.45); background: transparent; color: var(--papel); border-radius: 999px; padding: 8px 14px; font-size: 14px; min-height: 40px; }
-      .filtro.activo { background: var(--oro); color: var(--azul); border-color: var(--oro); font-weight: 600; }
-      .plato { font: 700 21px "Playfair Display", serif; color: var(--oro2); margin: 20px 4px 8px; display: flex; justify-content: space-between; align-items: baseline; }
-      .plato small { font: 500 13px Inter, sans-serif; color: #cfc4ad; }
-      .item { background: var(--papel); color: var(--tinta); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.25); transition: background .3s; }
-      .item.nuevo { animation: flash 1.4s ease; }
-      @keyframes flash { 0%,40% { background: #fff1c2; } 100% { background: var(--papel); } }
-      .fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-      .hueco { font-weight: 600; font-size: 16px; }
-      .ej { font-size: 13px; color: var(--gris); margin-top: 2px; }
-      .btn { border: none; border-radius: 10px; padding: 10px 14px; min-height: 44px; font-weight: 600; font-size: 14px; white-space: nowrap; }
-      .btn-coger { background: var(--azul); color: var(--oro2); }
-      .btn-sec { background: transparent; color: var(--azul); border: 1px solid rgba(13,26,51,.3); }
-      .btn-oro { background: linear-gradient(180deg, var(--oro2), var(--oro)); color: var(--azul); }
+      .barra .b1 { background: var(--champan); } .barra .b2 { background: var(--plata); }
+      .filtros { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
+      .filtro { flex: none; border: 1px solid var(--linea); background: transparent; color: var(--perla); border-radius: 999px; padding: 8px 15px; font-size: 14px; min-height: 40px; }
+      .filtro.activo { background: var(--champan); color: var(--noche); border-color: var(--champan); font-weight: 600; }
+      .plato { margin: 26px 2px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .plato span { font: italic 500 24px "Bodoni Moda", serif; color: var(--champan2); }
+      .plato small { font-size: 13px; color: var(--suave); white-space: nowrap; }
+      .item { border: 1px solid var(--linea); background: linear-gradient(180deg, rgba(30,28,46,.92), rgba(19,19,31,.92)); border-radius: 16px;
+        padding: 14px 15px; margin-bottom: 9px; transition: border-color .3s, background .3s; }
+      .item.mio { border-color: rgba(217,179,108,.7); background: linear-gradient(180deg, rgba(217,179,108,.14), rgba(19,19,31,.92)); }
+      .item.suyo { opacity: .82; }
+      .item.bloq { opacity: .55; }
+      .item.nuevo { animation: destello 1.6s ease; }
+      @keyframes destello { 0%,40% { border-color: var(--champan2); box-shadow: 0 0 0 3px rgba(242,223,176,.25); } 100% { box-shadow: none; } }
+      .fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .hueco { font-weight: 600; font-size: 17px; color: var(--perla); }
+      .pista { font-size: 14px; color: var(--suave); margin-top: 2px; }
+      .liga { font-size: 13px; color: var(--champan); margin-top: 6px; }
+      .btn { border: none; border-radius: 12px; padding: 10px 15px; min-height: 44px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+      .btn-coger { background: var(--champan); color: var(--noche); }
+      .btn-sec { background: transparent; color: var(--champan2); border: 1px solid var(--linea); }
+      .btn-oro { background: linear-gradient(180deg, var(--champan2), var(--champan)); color: var(--noche); }
       .btn:disabled { opacity: .5; }
-      .estado { margin-top: 8px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
-      .sello { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 4px 10px; border-radius: 999px; font-size: 13px; }
-      .sello.mio { background: rgba(201,162,74,.22); color: #7a5a12; }
-      .sello.suyo { background: rgba(111,163,201,.22); color: #24506f; }
-      .que { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 18px; color: var(--tinta); overflow-wrap: anywhere; }
-      .que.secreto { color: var(--gris); font-style: italic; font-weight: 600; }
+      .estado { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: space-between; }
+      .sello { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 3px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .02em; }
+      .sello.mio { background: rgba(217,179,108,.2); color: var(--champan2); }
+      .sello.suyo { background: rgba(201,205,214,.14); color: var(--plata); }
+      .que { font: italic 500 19px "Bodoni Moda", serif; color: var(--champan2); overflow-wrap: anywhere; }
+      .que.secreto { font: 400 14px Jost, sans-serif; color: var(--suave); font-style: normal; }
       .acciones { display: flex; gap: 6px; }
-      .form { margin-top: 10px; display: grid; gap: 8px; }
-      .form input { width: 100%; font: 16px Inter, sans-serif; padding: 12px; border-radius: 10px; border: 2px solid rgba(13,26,51,.25); background: #fffaf0; color: var(--tinta); }
-      .form input:focus { outline: none; border-color: var(--oro); }
+      .form { margin-top: 12px; display: grid; gap: 8px; }
+      .form input { width: 100%; font: 16px Jost, sans-serif; padding: 13px; border-radius: 12px; border: 1px solid var(--linea); background: rgba(8,8,15,.7); color: var(--perla); }
+      .form input::placeholder { color: #77736c; }
+      .form input:focus { outline: none; border-color: var(--champan); }
+      .form .nota { font-size: 12px; color: var(--suave); }
       .form .acciones { justify-content: flex-end; }
-      .vacio { text-align: center; color: #cfc4ad; padding: 30px 10px; font-style: italic; }
+      .vacio { text-align: center; color: var(--suave); padding: 30px 10px; font-style: italic; }
     </style>
     <section id="pantalla-lista" class="oculto">
       <div class="cabecera">
         <div>
-          <h1>Reto cocina</h1>
-          <p class="sub">Coge un hueco y escribe qué vas a comprar</p>
+          <p class="kicker">Reto cocina · Nochevieja</p>
+          <h1>La cena de <em>las doce</em></h1>
         </div>
         <button class="yo" id="btn-yo" type="button"></button>
       </div>
+      <div class="cuenta" id="cuenta" aria-live="off"></div>
       <div class="marcador" aria-live="polite">
-        <div class="dato"><b id="n-mios">0</b><span id="l-mios">Tuyos</span></div>
+        <div class="dato"><b id="n-mios">0</b><span>Tuyos</span></div>
         <div class="dato"><b id="n-suyos">0</b><span id="l-suyos">Suyos</span></div>
         <div class="dato"><b id="n-libres">0</b><span>Libres</span></div>
       </div>
       <div class="barra" aria-hidden="true"><i class="b1" id="b1"></i><i class="b2" id="b2"></i></div>
-      <div class="filtros" role="tablist">
+      <div class="filtros">
         <button class="filtro activo" data-f="todos" type="button">Todos</button>
         <button class="filtro" data-f="libres" type="button">Libres</button>
         <button class="filtro" data-f="mios" type="button">Míos</button>
@@ -107,43 +135,50 @@
       <div id="lista"></div>
     </section>
 
-    <!-- Revelar -->
+    <!-- Revelar y avisos -->
     <style>
-      .pie { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(7,14,30,.95) 35%); }
-      .pie .btn { width: 100%; max-width: 620px; display: block; margin: 0 auto; font-size: 16px; }
-      .toast { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translate(-50%, -140%); background: var(--papel); color: var(--tinta);
-        padding: 12px 16px; border-radius: 12px; box-shadow: 0 10px 26px rgba(0,0,0,.45); font-weight: 600; z-index: 30; transition: transform .35s; max-width: 92vw; text-align: center; }
-      .toast.ver { transform: translate(-50%, 0); }
-      .toast.error { background: #f7d9d4; color: var(--rojo); }
-      .aviso { background: var(--azul2); border: 1px dashed var(--oro); border-radius: 12px; padding: 16px; margin-top: 30px; text-align: center; }
+      .pie { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(8,8,15,.96) 38%); z-index: 20; }
+      .pie .btn { width: 100%; max-width: 620px; display: block; margin: 0 auto; font-size: 16px; min-height: 52px; border-radius: 14px; }
+      .toast { position: fixed; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translate(-50%, calc(-100% - 60px)); visibility: hidden; background: var(--champan2); color: var(--noche);
+        padding: 12px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); font-weight: 600; z-index: 50; transition: transform .35s, visibility .35s; max-width: 92vw; text-align: center; }
+      .toast.ver { transform: translate(-50%, 0); visibility: visible; }
+      .toast.error { background: #f3d6d3; color: #7c2721; }
+      .aviso { border: 1px dashed var(--champan); border-radius: 14px; padding: 16px; margin-top: 30px; text-align: center; background: rgba(19,19,31,.8); }
     </style>
-    <div class="pie oculto" id="pie"><button class="btn btn-oro" id="btn-revelar" type="button">🤫 Revelar lo que ha comprado cada uno</button></div>
+    <div class="pie oculto" id="pie"><button class="btn btn-oro" id="btn-revelar" type="button">🥂 Revelar lo que ha comprado cada uno</button></div>
     <div class="toast" id="toast" role="status"></div>
     <div class="aviso oculto" id="aviso"></div>
   </main>
 
   <script>
   {
-    // Pega aquí la URL de la aplicación web de Apps Script (termina en /exec)
     const API = "https://script.google.com/macros/s/AKfycbwwFsH2hnjC0zTdHQ4_BP-pbduAEuz3k0UTlPAQ4vpFpO6vMg9YsB5H0ewrFmJDOyzT/exec";
-
-    const EMOJI = { Entrante: "🥖", Principal: "🍲", Postre: "🍰", Bebida: "🍷", Sorpresa: "🎲", Ambiente: "🕯️" };
+    const GRUPOS = { Entrante: ["✨", "Para abrir boca"], Principal: ["🍽️", "El plato fuerte"], Postre: ["🍰", "El dulce final"],
+      Brindis: ["🥂", "El brindis"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🕯️", "La mesa"] };
+    const MEDIANOCHE = new Date("2027-01-01T00:00:00+01:00");
     const CLAVE = "reto-cocina-jugador";
     const $ = (id) => document.getElementById(id);
     let yo = ""; try { yo = localStorage.getItem(CLAVE) || ""; } catch (e) {}
-    let datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {};
-    let confirmarRevelar = false;
+    let datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
+    const TXT_REVELAR = "🥂 Revelar lo que ha comprado cada uno";
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const nombreGrupo = (g) => (GRUPOS[g] ? GRUPOS[g][1] : g);
 
     function toast(msg, error) {
       const t = $("toast"); t.textContent = msg; t.classList.toggle("error", !!error); t.classList.add("ver");
-      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("ver"), 2600);
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("ver"), 2800);
     }
     function aviso(html) { const a = $("aviso"); a.innerHTML = html; a.classList.remove("oculto"); }
 
+    function cuenta() {
+      const ms = MEDIANOCHE - Date.now(), el = $("cuenta");
+      if (ms <= 0) { el.innerHTML = "🎆 <b>¡Feliz 2027!</b>"; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+      el.innerHTML = "🔔 Faltan <b>" + (d ? d + " d " : "") + h + " h " + String(m).padStart(2, "0") + " min</b> para las campanadas";
+    }
+
     async function pedir(cuerpo) {
-      if (!/^https:\/\/script\.google\.com\//.test(API)) throw new Error("sin-api");
       const r = cuerpo
         ? await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ jugador: yo }, cuerpo)) })
         : await fetch(API + "?jugador=" + encodeURIComponent(yo) + "&t=" + Date.now());
@@ -154,17 +189,13 @@
       try {
         const d = await pedir();
         if (d && d.items) { datos = d; $("aviso").classList.add("oculto"); pintar(); }
-      } catch (e) {
-        if (e.message === "sin-api") aviso("Falta conectar la app con la hoja de Google.<br>Pega la URL de Apps Script en el código (constante <b>API</b>).");
-        else if (!datos) aviso("No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…");
-      }
+      } catch (e) { if (!datos) aviso("No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…"); }
     }
 
     function pintarQuien() {
       $("pantalla-quien").classList.remove("oculto"); $("pantalla-lista").classList.add("oculto"); $("pie").classList.add("oculto");
       const nombres = (datos && datos.jugadores) || [];
-      $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador" data-n="${esc(n)}" type="button">${esc(n)}</button>`).join("") ||
-        '<p class="vacio">Cargando…</p>';
+      $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador" data-n="${esc(n)}" type="button">${esc(n)}</button>`).join("") || '<p class="vacio">Cargando…</p>';
     }
 
     function pintar() {
@@ -172,63 +203,70 @@
       if (!yo || !datos.jugadores.includes(yo)) return pintarQuien();
       $("pantalla-quien").classList.add("oculto"); $("pantalla-lista").classList.remove("oculto");
       const otro = datos.jugadores.find((n) => n !== yo) || "el otro";
-      const items = datos.items;
+      const items = datos.items, porId = Object.fromEntries(items.map((i) => [i.id, i]));
       const mios = items.filter((i) => i.por === yo).length, suyos = items.filter((i) => i.por && i.por !== yo).length;
-      const libres = items.length - mios - suyos;
       $("btn-yo").textContent = "👤 " + yo + " ⇄"; $("btn-yo").setAttribute("aria-label", "Eres " + yo + ". Cambiar de jugador");
-      $("n-mios").textContent = mios + "/" + datos.maximo; $("l-mios").textContent = "Tuyos";
+      $("n-mios").textContent = mios + "/" + datos.maximo;
       $("n-suyos").textContent = suyos; $("l-suyos").textContent = "De " + otro; $("f-suyos").textContent = "De " + otro;
-      $("n-libres").textContent = libres;
+      $("n-libres").textContent = items.length - mios - suyos;
       $("b1").style.width = (mios / items.length * 100) + "%"; $("b2").style.width = (suyos / items.length * 100) + "%";
+      cuenta();
 
       const pasa = (i) => filtro === "todos" || (filtro === "libres" && !i.por) || (filtro === "mios" && i.por === yo) || (filtro === "suyos" && i.por && i.por !== yo);
-      const grupos = [...new Set(items.map((i) => i.plato))];
       let html = "";
-      for (const g of grupos) {
-        const del = items.filter((i) => i.plato === g);
-        const vis = del.filter(pasa);
+      for (const g of [...new Set(items.map((i) => i.plato))]) {
+        const del = items.filter((i) => i.plato === g), vis = del.filter(pasa);
         if (!vis.length) continue;
-        const cogidos = del.filter((i) => i.por).length;
-        html += `<h2 class="plato"><span>${EMOJI[g] || "🍽️"} ${esc(g)}</span><small>${cogidos}/${del.length} cogidos</small></h2>`;
-        html += vis.map((i) => tarjeta(i, otro)).join("");
+        const ic = GRUPOS[g] ? GRUPOS[g][0] : "✦";
+        html += `<h2 class="plato"><span>${ic} ${esc(nombreGrupo(g))}</span><small>${del.filter((i) => i.por).length}/${del.length} cogidos</small></h2>`;
+        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado])).join("");
       }
       $("lista").innerHTML = html || '<p class="vacio">No hay nada en este filtro.</p>';
-      // destacar huecos que acaba de coger el otro
+
       items.forEach((i) => {
         if (anteriores[i.id] !== undefined && anteriores[i.id] !== i.por && i.por && i.por !== yo) {
           const el = document.querySelector(`[data-id="${CSS.escape(i.id)}"]`); if (el) el.classList.add("nuevo");
-          toast(`${i.por} ha cogido «${i.hueco}» (${i.plato})`);
+          toast(`${i.por} ha cogido «${i.hueco}» (${nombreGrupo(i.plato)})`);
         }
         anteriores[i.id] = i.por;
       });
-      const hayOcultos = datos.ocultar && !datos.revelado;
-      $("pie").classList.toggle("oculto", !hayOcultos || !(mios + suyos));
+      if (reveladoAntes === false && datos.revelado) fuegos();
+      reveladoAntes = datos.revelado;
+      $("pie").classList.toggle("oculto", !(datos.ocultar && !datos.revelado) || !(mios + suyos));
       if (abierto) { const inp = document.querySelector(`[data-id="${CSS.escape(abierto)}"] input`); if (inp && !inp._foco) { inp.focus(); inp._foco = true; } }
     }
 
-    function tarjeta(i, otro) {
-      const cab = `<div class="hueco">${esc(i.hueco)}</div><div class="ej">${esc(i.ejemplos)}</div>`;
+    function tarjeta(i, otro, pareja) {
+      const cab = `<div class="hueco">${esc(i.hueco)}</div><div class="pista">${esc(i.pista)}</div>`;
+      const bloqueado = !i.por && pareja && pareja.por === yo;
+      let liga = "";
+      if (pareja && !i.por) {
+        liga = bloqueado
+          ? `<div class="liga">🔗 Ya tienes la del ${esc(nombreGrupo(pareja.plato).toLowerCase())}: esta le toca a ${esc(otro)}.</div>`
+          : `<div class="liga">🔗 Va ligada a la del ${esc(nombreGrupo(pareja.plato).toLowerCase())}: quien coja una, deja la otra.</div>`;
+      }
       if (abierto === i.id) {
         const val = i.por === yo ? i.que : "";
-        return `<article class="item" data-id="${esc(i.id)}">${cab}
+        return `<article class="item mio" data-id="${esc(i.id)}">${cab}
           <form class="form" data-form="${esc(i.id)}">
-            <input name="que" maxlength="80" placeholder="¿Qué vas a comprar? Ej: ${esc(i.ejemplos.split(",")[0])}" value="${esc(val)}" required autocomplete="off">
+            <input name="que" maxlength="80" placeholder="¿Qué vas a comprar?" value="${esc(val)}" required autocomplete="off" aria-label="Qué vas a comprar para ${esc(i.hueco)}">
+            <div class="nota">${esc(otro)} no lo verá hasta que reveléis.</div>
             <div class="acciones"><button class="btn btn-sec" type="button" data-cancelar>Cancelar</button>
             <button class="btn btn-coger" type="submit">${i.por === yo ? "Guardar" : "Confirmar"}</button></div>
           </form></article>`;
       }
       if (!i.por) {
-        return `<article class="item" data-id="${esc(i.id)}"><div class="fila"><div>${cab}</div>
-          <button class="btn btn-coger" type="button" data-coger="${esc(i.id)}">Lo cojo</button></div></article>`;
+        return `<article class="item${bloqueado ? " bloq" : ""}" data-id="${esc(i.id)}"><div class="fila"><div>${cab}</div>
+          ${bloqueado ? "" : `<button class="btn btn-coger" type="button" data-coger="${esc(i.id)}">Lo cojo</button>`}</div>${liga}</article>`;
       }
       if (i.por === yo) {
-        return `<article class="item" data-id="${esc(i.id)}">${cab}<div class="estado">
+        return `<article class="item mio" data-id="${esc(i.id)}">${cab}<div class="estado">
           <div><span class="sello mio">★ Tuyo</span> <span class="que">${esc(i.que)}</span></div>
           <div class="acciones"><button class="btn btn-sec" type="button" data-cambiar="${esc(i.id)}">Cambiar</button>
           <button class="btn btn-sec" type="button" data-soltar="${esc(i.id)}">Soltar</button></div></div></article>`;
       }
-      const que = i.que ? `<span class="que">${esc(i.que)}</span>` : `<span class="que secreto">🤫 secreto hasta revelar</span>`;
-      return `<article class="item" data-id="${esc(i.id)}">${cab}<div class="estado"><div><span class="sello suyo">Lo tiene ${esc(i.por)}</span> ${que}</div></div></article>`;
+      const que = i.que ? `<span class="que">${esc(i.que)}</span>` : `<span class="que secreto">🤫 secreto hasta las doce</span>`;
+      return `<article class="item suyo" data-id="${esc(i.id)}">${cab}<div class="estado"><div><span class="sello suyo">Lo tiene ${esc(i.por)}</span> ${que}</div></div></article>`;
     }
 
     async function enviar(cuerpo, ok) {
@@ -242,6 +280,27 @@
       ocupado = false; document.querySelectorAll(".btn").forEach((b) => (b.disabled = false)); pintar();
     }
 
+    // Fuegos artificiales al revelar
+    function fuegos() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const c = $("fuegos"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+      c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.scale(dpr, dpr);
+      const colores = ["#f2dfb0", "#d9b36c", "#ffffff", "#c9cdd6", "#e8a87c"], ps = [];
+      const estalla = () => {
+        const cx = innerWidth * (.15 + Math.random() * .7), cy = innerHeight * (.12 + Math.random() * .4), col = colores[Math.floor(Math.random() * colores.length)];
+        for (let k = 0; k < 70; k++) { const a = Math.random() * 6.283, v = 1.2 + Math.random() * 3.6; ps.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, col }); }
+      };
+      let t0 = performance.now(), ultimo = 0;
+      (function frame(t) {
+        if (t - t0 < 3200 && t - ultimo > 380) { estalla(); ultimo = t; }
+        x.clearRect(0, 0, innerWidth, innerHeight);
+        for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vy *= .985; p.vida -= .012;
+          if (p.vida > 0) { x.globalAlpha = p.vida; x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, 2, 0, 6.283); x.fill(); } }
+        x.globalAlpha = 1;
+        if (t - t0 < 5200) requestAnimationFrame(frame); else x.clearRect(0, 0, innerWidth, innerHeight);
+      })(t0);
+    }
+
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
       if (t.dataset.n) { yo = t.dataset.n; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; return pintar(); }
@@ -251,8 +310,8 @@
       if (t.hasAttribute("data-cancelar")) { abierto = null; return pintar(); }
       if (t.dataset.soltar) { const it = datos.items.find((i) => i.id === t.dataset.soltar); return enviar({ accion: "soltar", id: t.dataset.soltar }, `Has soltado «${it ? it.hueco : ""}»`); }
       if (t.id === "btn-revelar") {
-        if (!confirmarRevelar) { confirmarRevelar = true; t.textContent = "¿Seguro? Pulsa otra vez para revelarlo todo"; setTimeout(() => { confirmarRevelar = false; t.textContent = "🤫 Revelar lo que ha comprado cada uno"; }, 4000); return; }
-        confirmarRevelar = false; t.textContent = "🤫 Revelar lo que ha comprado cada uno";
+        if (!confirmarRevelar) { confirmarRevelar = true; t.textContent = "¿Seguro? Pulsa otra vez para revelarlo todo"; setTimeout(() => { confirmarRevelar = false; t.textContent = TXT_REVELAR; }, 4000); return; }
+        confirmarRevelar = false; t.textContent = TXT_REVELAR;
         return enviar({ accion: "revelar" }, "¡Revelado! Ya podéis ver toda la compra");
       }
     });
@@ -263,10 +322,10 @@
       enviar(it && it.por === yo ? { accion: "cambiar", id, que } : { accion: "coger", id, que }, it && it.por === yo ? "Cambiado" : `¡«${it ? it.hueco : ""}» es tuyo!`);
     });
 
-    // Refresco automático para ver lo que coge el otro
     if (!yo) pintarQuien();
     cargar();
     setInterval(() => { if (!document.hidden && !ocupado && !abierto) cargar(); }, 4000);
+    setInterval(() => { if (datos) cuenta(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
   }
   </script>
