@@ -242,8 +242,8 @@
       let liga = "";
       if (pareja && !i.por) {
         liga = bloqueado
-          ? `<div class="liga">🔗 Ya tienes la del ${esc(nombreGrupo(pareja.plato).toLowerCase())}: esta le toca a ${esc(otro)}.</div>`
-          : `<div class="liga">🔗 Va ligada a la del ${esc(nombreGrupo(pareja.plato).toLowerCase())}: quien coja una, deja la otra.</div>`;
+          ? `<div class="liga">🔗 Ya tienes la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: esta le toca a ${esc(otro)}.</div>`
+          : `<div class="liga">🔗 Va ligada a la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: quien coja una, deja la otra.</div>`;
       }
       if (abierto === i.id) {
         const val = i.por === yo ? i.que : "";
