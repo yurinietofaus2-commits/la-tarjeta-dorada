@@ -132,6 +132,15 @@
       .form input:focus { outline: none; border-color: var(--champan); }
       .form .nota { font-size: 12px; color: var(--suave); }
       .form .acciones { justify-content: flex-end; }
+      .sello.tipo { background: rgba(120,190,170,.16); color: #a9e0cf; }
+      .sello.dos { background: rgba(217,179,108,.16); color: var(--champan); font-size: 11px; vertical-align: 2px; }
+      .liga b { color: var(--champan2); font-weight: 600; }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chip { position: relative; border: 1px solid var(--linea); border-radius: 999px; padding: 9px 13px; font-size: 14px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
+      .chip input { position: absolute; opacity: 0; pointer-events: none; }
+      .chip:has(input:checked) { background: var(--champan); color: var(--noche); border-color: var(--champan); font-weight: 600; }
+      .chip:has(input:focus-visible) { outline: 2px solid var(--champan2); outline-offset: 2px; }
+      .chip.no { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
       .vacio { text-align: center; color: var(--suave); padding: 30px 10px; font-style: italic; }
     </style>
     <section id="pantalla-lista" class="oculto">
@@ -178,12 +187,29 @@
   {
     const API = "https://script.google.com/macros/s/AKfycbwwFsH2hnjC0zTdHQ4_BP-pbduAEuz3k0UTlPAQ4vpFpO6vMg9YsB5H0ewrFmJDOyzT/exec";
     const GRUPOS = { Entrante: ["✨", "Para abrir boca"], Principal: ["🍽️", "El plato fuerte"], Postre: ["🍰", "El dulce final"],
-      Brindis: ["🥂", "El brindis"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🕯️", "La mesa"] };
+      Brindis: ["🥂", "Las bebidas"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🎉", "La mesa y el cotillón"] };
+    const ETQ = { tierra: "🐄 De tierra", mar: "🌊 De mar", huerto: "🌱 Del huerto" };
+    var TIPOS = {
+      mar: ['pescad', 'pez', 'salmon', 'atun', 'bacalao', 'merluza', 'lubina', 'dorada', 'rape', 'sardin', 'anchoa', 'boqueron', 'gamba', 'langostin', 'cigala', 'bogavante', 'langosta', 'mejillon', 'almeja', 'berberecho', 'navaja', 'vieira', 'zamburi', 'ostra', 'pulpo', 'calamar', 'sepia', 'chipiron', 'puntilla', 'marisco', 'caviar', 'hueva', 'surimi', 'cangrejo', 'centollo', 'buey de mar', 'necora', 'percebe', 'erizo', 'trucha', 'emperador', 'rodaballo', 'lenguado', 'caballa', 'bonito', 'mero', 'besugo', 'kokotxa', 'cocochas', 'angula', 'gula', 'carabinero', 'quisquilla', 'bacaladilla', 'sushi', 'tartar de atun', 'bonito'],
+      huerto: ['tofu', 'tempeh', 'seitan', 'soja', 'garbanzo', 'lenteja', 'alubia', 'judia', 'frijol', 'haba', 'guisante', 'edamame', 'quinoa', 'seta', 'champi', 'hongo', 'boletus', 'niscalo', 'portobello', 'shiitake', 'berenjena', 'calabacin', 'calabaza', 'verdura', 'heura', 'hummus', 'falafel', 'legumbre', 'vegano', 'vegetal', 'coliflor', 'brocoli', 'alcachofa', 'esparrago', 'patata', 'boniato', 'aguacate', 'espinaca', 'puerro', 'tomate', 'pimiento'],
+      tierra: ['carne', 'ternera', 'vaca', 'buey', 'cerdo', 'cochinillo', 'cordero', 'lechazo', 'cabrito', 'pollo', 'pavo', 'pato', 'conejo', 'codorniz', 'perdiz', 'faisan', 'jamon', 'lomo', 'solomillo', 'chuleta', 'chuleton', 'costilla', 'secreto', 'presa', 'pluma', 'chorizo', 'salchichon', 'fuet', 'morcilla', 'foie', 'pate', 'embutido', 'cecina', 'bacon', 'panceta', 'beicon', 'hamburguesa', 'albondiga', 'salchicha', 'entrecot', 'magret', 'carrillera', 'rabo', 'huevo', 'queso', 'iberico', 'lacon', 'sobrasada', 'pechuga', 'muslo', 'alitas', 'carpaccio', 'steak', 'venado', 'ciervo', 'jabali']
+    };
+    function quitarAcentos(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function clasificar(texto) {
+      var t = ' ' + quitarAcentos(texto).replace(/[^a-zñ ]/g, ' ') + ' ';
+      var orden = ['mar', 'huerto', 'tierra'];
+      for (var o = 0; o < orden.length; o++) {
+        var lista = TIPOS[orden[o]];
+        for (var i = 0; i < lista.length; i++) if (t.indexOf(' ' + lista[i]) >= 0) return orden[o];
+      }
+      return '';
+    }
+    
     const MEDIANOCHE = new Date("2027-01-01T00:00:00+01:00");
     const CLAVE = "reto-cocina-jugador";
     const $ = (id) => document.getElementById(id);
     let yo = ""; try { yo = localStorage.getItem(CLAVE) || ""; } catch (e) {}
-    let desfase = 0, avisadoFin = false, pintado = false, datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
+    let gen = 0, desfase = 0, avisadoFin = false, pintado = false, datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
     const TXT_REVELAR = "🥂 Revelar lo que ha comprado cada uno";
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -211,8 +237,10 @@
 
     async function cargar() {
       try {
+        const g = gen;
         const d = await pedir();
-        if (d && d.items) { recibir(d); $("aviso").classList.add("oculto"); pintar(); }
+        if (g !== gen) return; // llegó una lista vieja mientras se guardaba algo
+        if (d && d.items) { recibir(d); $("aviso").classList.add("oculto"); if (!abierto) pintar(); }
       } catch (e) { if (!datos) aviso("No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…"); }
     }
 
@@ -222,7 +250,8 @@
     const restante = (j) => (fin(j) ? Math.max(0, fin(j) - ahora()) : null);
     const mmss = (ms) => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
     const sinTiempo = () => restante(yo) === 0;
-    const mitadDe = (g) => Math.ceil(datos.items.filter((i) => i.plato === g).length / 2);
+    const mitadDe = (g) => { const del = datos.items.filter((i) => i.plato === g);
+      return Math.ceil(del.filter((i) => !i.solo).length / 2) + del.filter((i) => i.solo === yo).length; };
 
     function pintarSalida() {
       ["pantalla-quien", "pantalla-lista", "pie"].forEach((k) => $(k).classList.add("oculto")); $("pantalla-salida").classList.remove("oculto");
@@ -232,7 +261,8 @@
       $("reglas").innerHTML = `<li>Tienes <b>${datos.minutos} minutos</b> para hacer tu compra.</li>
         <li>De cada plato te quedas <b>la mitad</b> de los huecos; la otra mitad es de ${esc(otro)}.</li>
         <li>Al coger un hueco escribe <b>qué has comprado</b>. ${esc(otro)} no lo verá hasta el final.</li>
-        <li>La <b>proteína</b> del entrante y la del principal no pueden ser del mismo.</li>
+        <li>La <b>proteína</b> del entrante y la del principal no pueden ser del mismo, ni las dos de tierra, de mar o del huerto.</li>
+        <li>Las <b>campanadas sin uvas</b> y <b>algo que nunca hayas probado</b> los compráis los dos.</li>
         <li>Cuando se acabe el tiempo, la lista se cierra.</li>`;
     }
 
@@ -272,12 +302,13 @@
       const pasa = (i) => filtro === "todos" || (filtro === "libres" && !i.por) || (filtro === "mios" && i.por === yo) || (filtro === "suyos" && i.por && i.por !== yo);
       let html = "";
       for (const g of [...new Set(items.map((i) => i.plato))]) {
-        const del = items.filter((i) => i.plato === g), vis = del.filter(pasa);
+        const del = items.filter((i) => i.plato === g), vis = del.filter(pasa).filter((i) => !i.solo || i.solo === yo);
         if (!vis.length) continue;
         const ic = GRUPOS[g] ? GRUPOS[g][0] : "✦";
         const misG = del.filter((i) => i.por === yo).length;
         html += `<h2 class="plato"><span>${ic} ${esc(nombreGrupo(g))}</span><small>Tuyos ${misG}/${mitadDe(g)} · ${del.filter((i) => i.por).length}/${del.length} cogidos</small></h2>`;
-        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado], misG >= mitadDe(g))).join("");
+        const llenoComun = del.filter((i) => i.por === yo && !i.solo).length >= Math.ceil(del.filter((i) => !i.solo).length / 2);
+        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado], !i.solo && llenoComun, i.solo ? del.find((o) => o.solo && o.solo !== yo && o.hueco === i.hueco) : null)).join("");
       }
       $("lista").innerHTML = html || '<p class="vacio">No hay nada en este filtro.</p>';
 
@@ -295,14 +326,19 @@
       if (abierto) { const inp = document.querySelector(`[data-id="${CSS.escape(abierto)}"] input`); if (inp && !inp._foco) { inp.focus(); inp._foco = true; } }
     }
 
-    function tarjeta(i, otro, pareja, lleno) {
-      const cab = `<div class="hueco">${esc(i.hueco)}</div><div class="pista">${esc(i.pista)}</div>`;
+    function tarjeta(i, otro, pareja, lleno, gemela) {
+      const etq = (t) => (t && ETQ[t] ? `<span class="sello tipo">${ETQ[t]}</span>` : "");
+      const dos = gemela ? `<div class="liga">👥 Lo compráis los dos. ${esc(otro)}: ${gemela.por ? (gemela.que ? "<b>" + esc(gemela.que) + "</b>" : "ya lo tiene 🤫") : "aún no lo tiene"}</div>` : "";
+      const cab = `<div class="hueco">${esc(i.hueco)}${i.solo ? ' <span class="sello dos">Los dos</span>' : ""}</div><div class="pista">${esc(i.pista)}</div>`;
       const cerrado = sinTiempo();
       const porPareja = !i.por && pareja && pareja.por === yo;
       const bloqueado = !i.por && (porPareja || lleno || cerrado);
       let liga = "";
       if (!i.por && cerrado) liga = `<div class="liga">⏱ Tiempo agotado</div>`;
       else if (!i.por && lleno && !porPareja) liga = `<div class="liga">✓ Ya tienes tu mitad de este plato: el resto es para ${esc(otro)}.</div>`;
+      else if (pareja && !i.por && pareja.por && pareja.por !== yo && pareja.tipo) {
+        liga = `<div class="liga">🔗 ${esc(pareja.por)} trae la proteína del ${esc(pareja.plato.toLowerCase())} ${(ETQ[pareja.tipo] || "").toLowerCase()}: la tuya tiene que ser de otro tipo.</div>`;
+      }
       else if (pareja && !i.por) {
         liga = bloqueado
           ? `<div class="liga">🔗 Ya tienes la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: esta le toca a ${esc(otro)}.</div>`
@@ -313,30 +349,41 @@
         return `<article class="item mio" data-id="${esc(i.id)}">${cab}
           <form class="form" data-form="${esc(i.id)}">
             <input name="que" maxlength="80" placeholder="¿Qué vas a comprar?" value="${esc(val)}" required autocomplete="off" aria-label="Qué vas a comprar para ${esc(i.hueco)}">
-            <div class="nota">${esc(otro)} no lo verá hasta que reveléis.</div>
+            ${i.pideTipo ? chips(i, pareja) : ""}
+            <div class="nota">${esc(otro)} no lo verá hasta que reveléis${i.pideTipo ? ", pero sí sabrá si es de tierra, de mar o del huerto" : ""}.</div>
             <div class="acciones"><button class="btn btn-sec" type="button" data-cancelar>Cancelar</button>
             <button class="btn btn-coger" type="submit">${i.por === yo ? "Guardar" : "Confirmar"}</button></div>
           </form></article>`;
       }
       if (!i.por) {
         return `<article class="item${bloqueado ? " bloq" : ""}" data-id="${esc(i.id)}"><div class="fila"><div>${cab}</div>
-          ${bloqueado ? "" : `<button class="btn btn-coger" type="button" data-coger="${esc(i.id)}">Lo cojo</button>`}</div>${liga}</article>`;
+          ${bloqueado ? "" : `<button class="btn btn-coger" type="button" data-coger="${esc(i.id)}">Lo cojo</button>`}</div>${liga}${dos}</article>`;
       }
       if (i.por === yo) {
         return `<article class="item mio" data-id="${esc(i.id)}">${cab}<div class="estado">
-          <div><span class="sello mio">★ Tuyo</span> <span class="que">${esc(i.que)}</span></div>
+          <div><span class="sello mio">★ Tuyo</span> ${etq(i.tipo)} <span class="que">${esc(i.que)}</span></div>
           <div class="acciones${sinTiempo() ? " oculto" : ""}"><button class="btn btn-sec" type="button" data-cambiar="${esc(i.id)}">Cambiar</button>
-          <button class="btn btn-sec" type="button" data-soltar="${esc(i.id)}">Soltar</button></div></div></article>`;
+          <button class="btn btn-sec" type="button" data-soltar="${esc(i.id)}">Soltar</button></div></div>${dos}</article>`;
       }
       const que = i.que ? `<span class="que">${esc(i.que)}</span>` : `<span class="que secreto">🤫 secreto hasta las doce</span>`;
-      return `<article class="item suyo" data-id="${esc(i.id)}">${cab}<div class="estado"><div><span class="sello suyo">Lo tiene ${esc(i.por)}</span> ${que}</div></div></article>`;
+      return `<article class="item suyo" data-id="${esc(i.id)}">${cab}<div class="estado"><div><span class="sello suyo">Lo tiene ${esc(i.por)}</span> ${etq(i.tipo)} ${que}</div></div></article>`;
+    }
+
+    function chips(i, pareja) {
+      const prohibido = pareja && pareja.por && pareja.por !== yo ? pareja.tipo : "";
+      const actual = i.por === yo ? i.tipo : "";
+      return `<div class="chips" role="radiogroup" aria-label="Tipo de proteína">` + Object.keys(ETQ).map((t) =>
+        `<label class="chip${t === prohibido ? " no" : ""}"><input type="radio" name="tipo" value="${t}"${t === actual ? " checked" : ""}${t === prohibido ? " disabled" : ""}>${ETQ[t]}</label>`).join("") +
+        `</div>${prohibido ? `<div class="nota">${esc(pareja.por)} ya trae ${ETQ[prohibido].toLowerCase()}.</div>` : ""}`;
     }
 
     async function enviar(cuerpo, ok) {
       if (ocupado) return; ocupado = true;
       document.querySelectorAll(".btn").forEach((b) => (b.disabled = true));
       try {
+        gen++;
         const d = await pedir(cuerpo);
+        gen++;
         if (d.items) recibir(d);
         if (d.ok) { abierto = null; if (ok) toast(ok); } else toast(d.error || "Algo ha fallado", true);
       } catch (e) { toast("Sin conexión. Inténtalo otra vez.", true); }
@@ -379,11 +426,20 @@
         return enviar({ accion: "revelar" }, "¡Revelado! Ya podéis ver toda la compra");
       }
     });
+    document.addEventListener("input", (e) => {
+      if (e.target.name !== "que") return;
+      const f = e.target.closest("[data-form]"); if (!f || f.dataset.manual) return;
+      const t = clasificar(e.target.value), r = t && f.querySelector(`input[name="tipo"][value="${t}"]`);
+      if (r && !r.disabled) r.checked = true;
+    });
+    document.addEventListener("change", (e) => { if (e.target.name === "tipo") { const f = e.target.closest("[data-form]"); if (f) f.dataset.manual = "1"; } });
     document.addEventListener("submit", (e) => {
       const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
       const id = f.dataset.form, que = f.que.value.trim(); if (!que) return;
       const it = datos.items.find((i) => i.id === id);
-      enviar(it && it.por === yo ? { accion: "cambiar", id, que } : { accion: "coger", id, que }, it && it.por === yo ? "Cambiado" : `¡«${it ? it.hueco : ""}» es tuyo!`);
+      const marcado = f.querySelector('input[name="tipo"]:checked'), tipo = marcado ? marcado.value : "";
+      if (it && it.pideTipo && !tipo) return toast("Marca si es de tierra, de mar o del huerto", true);
+      enviar(it && it.por === yo ? { accion: "cambiar", id, que, tipo } : { accion: "coger", id, que, tipo }, it && it.por === yo ? "Cambiado" : `¡«${it ? it.hueco : ""}» es tuyo!`);
     });
 
     if (!yo) pintarQuien();
@@ -391,7 +447,7 @@
     setInterval(() => { if (!document.hidden && !ocupado && !abierto) cargar(); }, 4000);
     setInterval(() => { if (datos) cuenta(); }, 30000);
     setInterval(tic, 1000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) cargar(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !abierto && !ocupado) cargar(); });
   }
   </script>
 </body>
