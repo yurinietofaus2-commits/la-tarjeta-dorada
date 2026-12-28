@@ -35,6 +35,9 @@
     .sub { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
     button { font: inherit; cursor: pointer; }
     .oculto { display: none !important; }
+    body.normal { --noche:#13110e; --noche2:#1e1a15; --linea:rgba(226,166,91,.3); --champan:#e2a65b; --champan2:#f6dcb6; --perla:#f1ebe2;
+      background: radial-gradient(ellipse 120% 60% at 50% -10%, #3a2a1c, transparent 70%), var(--noche); }
+    body.normal .item { background: linear-gradient(180deg, rgba(42,35,27,.92), rgba(26,22,18,.92)); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -50,14 +53,32 @@
       .jugador { padding: 18px; border-radius: 16px; border: 1px solid var(--champan); background: linear-gradient(180deg, rgba(217,179,108,.12), rgba(217,179,108,.03));
         color: var(--champan2); font: 500 26px "Bodoni Moda", serif; }
       .jugador:active { transform: scale(.98); }
+      .jugador.ultimo { box-shadow: 0 0 0 3px rgba(242,223,176,.25); }
+      .jugador small { display: block; font: 400 13px Jost, sans-serif; color: var(--suave); margin-top: 2px; }
+      .nuevo-nombre { margin-top: 18px; text-align: left; }
+      .nuevo-nombre label { display: block; color: var(--suave); font-size: 14px; margin: 0 2px 6px; }
+      .fila-nombre { display: flex; gap: 8px; }
+      .fila-nombre input { flex: 1; font: 18px Jost, sans-serif; padding: 14px; border-radius: 14px; border: 1px solid var(--champan); background: rgba(8,8,15,.7); color: var(--perla); }
+      .fila-nombre input:focus { outline: 2px solid var(--champan2); outline-offset: 1px; }
+      .fila-nombre .btn { min-height: 52px; padding: 0 20px; font-size: 16px; }
+      .lleno { color: var(--suave); font-size: 14px; margin-top: 16px; }
+      .vaciar { margin: 34px auto 0; display: block; background: none; border: 1px dashed rgba(192,96,90,.55); color: #e3a19b; border-radius: 12px; padding: 10px 16px; font-size: 14px; min-height: 44px; }
+      .vaciar.seguro { background: rgba(192,96,90,.2); color: #ffd5cf; border-style: solid; }
     </style>
     <section id="pantalla-quien" class="quien oculto">
-      <div class="copas" aria-hidden="true">🥂</div>
-      <p class="kicker">Reto cocina · Nochevieja</p>
-      <h1>La cena de <em>las doce</em></h1>
+      <div class="copas" aria-hidden="true" id="emoji-tema">🥂</div>
+      <p class="kicker k-tema">Reto cocina · Nochevieja</p>
+      <h1 class="t-tema">La cena de <em>las doce</em></h1>
       <p class="sub">Cada uno compra sus huecos y nadie sabe lo del otro hasta el final.</p>
       <p class="pregunta">¿Quién eres?</p>
       <div class="jugadores" id="jugadores"></div>
+      <form class="nuevo-nombre oculto" id="form-nombre" autocomplete="off">
+        <label for="nombre" id="l-nombre">Escribe tu nombre</label>
+        <div class="fila-nombre"><input id="nombre" name="nombre" maxlength="20" placeholder="Tu nombre" required>
+        <button class="btn btn-oro" type="submit">Entrar</button></div>
+      </form>
+      <p class="lleno oculto" id="lleno"></p>
+      <button class="vaciar" type="button" data-vaciar>🗑️ Vaciar la partida</button>
     </section>
 
     <!-- Salida -->
@@ -70,7 +91,7 @@
       .reloj-grande { font: 500 64px/1 "Bodoni Moda", serif; color: var(--champan2); margin: 18px 0 0; font-variant-numeric: tabular-nums; }
     </style>
     <section id="pantalla-salida" class="salida oculto">
-      <p class="kicker">Reto cocina · Nochevieja</p>
+      <p class="kicker k-tema">Reto cocina · Nochevieja</p>
       <h1 id="hola">Hola</h1>
       <div class="reloj-grande" id="reloj-salida">15:00</div>
       <ul class="reglas" id="reglas"></ul>
@@ -142,12 +163,28 @@
       .chip:has(input:focus-visible) { outline: 2px solid var(--champan2); outline-offset: 2px; }
       .chip.no { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
       .vacio { text-align: center; color: var(--suave); padding: 30px 10px; font-style: italic; }
+      .ideas { margin: 18px 0 6px; padding: 16px; border: 1px solid var(--champan); border-radius: 18px; background: linear-gradient(180deg, rgba(217,179,108,.12), rgba(19,19,31,.9)); }
+      .ideas h2 { font: italic 500 24px "Bodoni Moda", serif; color: var(--champan2); margin: 0 0 4px; }
+      .ideas .menu { color: var(--perla); margin: 6px 0 12px; }
+      .ideas .meta { color: var(--suave); font-size: 12px; }
+      .plato-idea { border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: rgba(8,8,15,.55); }
+      .plato-idea h3 { margin: 0; font-size: 17px; color: var(--perla); }
+      .plato-idea .tag { font-size: 12px; color: var(--champan); letter-spacing: .04em; }
+      .plato-idea p { margin: 6px 0; color: #d6d0c4; font-size: 15px; }
+      .plato-idea .usa { font-size: 13px; color: var(--suave); }
+      .plato-idea .usa b { color: var(--champan2); font-weight: 500; }
+      .plato-idea details { margin-top: 6px; }
+      .plato-idea summary { cursor: pointer; color: var(--champan2); font-size: 14px; min-height: 32px; display: flex; align-items: center; }
+      .plato-idea ol { margin: 6px 0 0; padding-left: 20px; color: #d6d0c4; font-size: 14px; }
+      .pensando { display: flex; align-items: center; gap: 10px; color: var(--perla); }
+      .pensando i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--champan); border-top-color: transparent; animation: gira 1s linear infinite; flex: none; }
+      @keyframes gira { to { transform: rotate(360deg); } }
     </style>
     <section id="pantalla-lista" class="oculto">
       <div class="cabecera">
         <div>
-          <p class="kicker">Reto cocina · Nochevieja</p>
-          <h1>La cena de <em>las doce</em></h1>
+          <p class="kicker k-tema">Reto cocina · Nochevieja</p>
+          <h1 class="t-tema">La cena de <em>las doce</em></h1>
         </div>
         <button class="yo" id="btn-yo" type="button"></button>
       </div>
@@ -165,7 +202,9 @@
         <button class="filtro" data-f="mios" type="button">Míos</button>
         <button class="filtro" data-f="suyos" type="button" id="f-suyos">Suyos</button>
       </div>
+      <section id="ideas" class="ideas oculto" aria-live="polite"></section>
       <div id="lista"></div>
+      <button class="vaciar" type="button" data-vaciar>🗑️ Vaciar la partida</button>
     </section>
 
     <!-- Revelar y avisos -->
@@ -187,7 +226,8 @@
   {
     const API = "https://script.google.com/macros/s/AKfycbwwFsH2hnjC0zTdHQ4_BP-pbduAEuz3k0UTlPAQ4vpFpO6vMg9YsB5H0ewrFmJDOyzT/exec";
     const GRUPOS = { Entrante: ["✨", "Para abrir boca"], Principal: ["🍽️", "El plato fuerte"], Postre: ["🍰", "El dulce final"],
-      Brindis: ["🥂", "Las bebidas"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🎉", "La mesa y el cotillón"] };
+      Brindis: ["🥂", "Las bebidas"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🎉", "La mesa y el cotillón"],
+      Reto: ["🃏", "El comodín"] };
     const ETQ = { tierra: "🐄 De tierra", mar: "🌊 De mar", huerto: "🌱 Del huerto" };
     var TIPOS = {
       mar: ['pescad', 'pez', 'salmon', 'atun', 'bacalao', 'merluza', 'lubina', 'dorada', 'rape', 'sardin', 'anchoa', 'boqueron', 'gamba', 'langostin', 'cigala', 'bogavante', 'langosta', 'mejillon', 'almeja', 'berberecho', 'navaja', 'vieira', 'zamburi', 'ostra', 'pulpo', 'calamar', 'sepia', 'chipiron', 'puntilla', 'marisco', 'caviar', 'hueva', 'surimi', 'cangrejo', 'centollo', 'buey de mar', 'necora', 'percebe', 'erizo', 'trucha', 'emperador', 'rodaballo', 'lenguado', 'caballa', 'bonito', 'mero', 'besugo', 'kokotxa', 'cocochas', 'angula', 'gula', 'carabinero', 'quisquilla', 'bacaladilla', 'sushi', 'tartar de atun', 'bonito'],
@@ -210,10 +250,23 @@
     const $ = (id) => document.getElementById(id);
     let yo = ""; try { yo = localStorage.getItem(CLAVE) || ""; } catch (e) {}
     let gen = 0, desfase = 0, avisadoFin = false, pintado = false, datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
-    const TXT_REVELAR = "🥂 Revelar lo que ha comprado cada uno";
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const nombreGrupo = (g) => (GRUPOS[g] ? GRUPOS[g][1] : g);
+    const nombreGrupo = (g) => (g === "Mesa" && esNormal() ? "La mesa" : GRUPOS[g] ? GRUPOS[g][1] : g);
+    const esNormal = () => datos && datos.temporada === "normal";
+    let elegido = false, confirmarVaciar = false, pidiendoIdeas = false, ideasPedidas = false;
+
+    function tema() {
+      const n = esNormal();
+      document.body.classList.toggle("normal", n);
+      document.querySelectorAll(".k-tema").forEach((e) => (e.textContent = n ? "Reto cocina" : "Reto cocina · Nochevieja"));
+      document.querySelectorAll(".t-tema").forEach((e) => (e.innerHTML = n ? "La cena <em>a cuatro manos</em>" : "La cena de <em>las doce</em>"));
+      $("emoji-tema").textContent = n ? "🍳" : "🥂";
+      document.title = n ? "Reto cocina" : "Cena de Nochevieja · Reto cocina";
+      $("cuenta").classList.toggle("oculto", n);
+      if (!confirmarRevelar) $("btn-revelar").textContent = txtRevelar();
+    }
+    const txtRevelar = () => (esNormal() ? "🍽️ Revelar lo que ha comprado cada uno" : "🥂 Revelar lo que ha comprado cada uno");
 
     function toast(msg, error) {
       const t = $("toast"); t.textContent = msg; t.classList.toggle("error", !!error); t.classList.add("ver");
@@ -244,7 +297,7 @@
       } catch (e) { if (!datos) aviso("No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…"); }
     }
 
-    function recibir(d) { datos = d; if (d.ahora) desfase = d.ahora - Date.now(); }
+    function recibir(d) { datos = d; if (d.ahora) desfase = d.ahora - Date.now(); tema(); }
     const ahora = () => Date.now() + desfase;
     const fin = (j) => (datos.inicios && datos.inicios[j] ? datos.inicios[j] + datos.minutos * 60000 : 0);
     const restante = (j) => (fin(j) ? Math.max(0, fin(j) - ahora()) : null);
@@ -252,6 +305,13 @@
     const sinTiempo = () => restante(yo) === 0;
     const mitadDe = (g) => { const del = datos.items.filter((i) => i.plato === g);
       return Math.ceil(del.filter((i) => !i.solo).length / 2) + del.filter((i) => i.solo === yo).length; };
+
+    function compartidos() {
+      const n = [...new Set(datos.items.filter((i) => i.solo).map((i) => i.hueco))].map((h) => "<b>" + esc(h.charAt(0).toLowerCase() + h.slice(1)) + "</b>");
+      if (!n.length) return "";
+      const t = n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : n[0];
+      return t.replace(/^<b>(.)/, (m, c) => "<b>" + c.toUpperCase());
+    }
 
     function pintarSalida() {
       ["pantalla-quien", "pantalla-lista", "pie"].forEach((k) => $(k).classList.add("oculto")); $("pantalla-salida").classList.remove("oculto");
@@ -262,7 +322,7 @@
         <li>De cada plato te quedas <b>la mitad</b> de los huecos; la otra mitad es de ${esc(otro)}.</li>
         <li>Al coger un hueco escribe <b>qué has comprado</b>. ${esc(otro)} no lo verá hasta el final.</li>
         <li>La <b>proteína</b> del entrante y la del principal no pueden ser del mismo, ni las dos de tierra, de mar o del huerto.</li>
-        <li>Las <b>campanadas sin uvas</b> y <b>algo que nunca hayas probado</b> los compráis los dos.</li>
+        ${compartidos() ? `<li>${compartidos()} lo compráis <b>los dos</b>.</li>` : ""}
         <li>Cuando se acabe el tiempo, la lista se cierra.</li>`;
     }
 
@@ -270,7 +330,7 @@
       if (!datos || !yo || $("pantalla-lista").classList.contains("oculto")) return;
       const r = restante(yo), el = $("reloj"), otro = datos.jugadores.find((n) => n !== yo) || "";
       const ro = restante(otro);
-      const deOtro = ro === null ? `${esc(otro)} aún no ha salido` : ro === 0 ? `${esc(otro)} ya ha terminado` : `${esc(otro)}: ${mmss(ro)}`;
+      const deOtro = !otro ? "Esperando al otro jugador" : ro === null ? `${esc(otro)} aún no ha salido` : ro === 0 ? `${esc(otro)} ya ha terminado` : `${esc(otro)}: ${mmss(ro)}`;
       el.className = "reloj" + (r === 0 ? " fin" : r < 120000 ? " poco" : "");
       el.innerHTML = `<span class="tiempo">${r === 0 ? "⏱ Tiempo" : "⏱ " + mmss(r)}</span><small>${r === 0 ? "Se acabó tu compra<br>" : ""}${deOtro}</small>`;
       if (r === 0 && !avisadoFin) { avisadoFin = true; abierto = null; toast("⏱ ¡Se acabó el tiempo! Lista cerrada"); pintar(); }
@@ -279,13 +339,18 @@
     function pintarQuien() {
       $("pantalla-salida").classList.add("oculto");
       $("pantalla-quien").classList.remove("oculto"); $("pantalla-lista").classList.add("oculto"); $("pie").classList.add("oculto");
-      const nombres = (datos && datos.jugadores) || [];
-      $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador" data-n="${esc(n)}" type="button">${esc(n)}</button>`).join("") || '<p class="vacio">Cargando…</p>';
+      if (!datos) { $("jugadores").innerHTML = '<p class="vacio">Cargando…</p>'; return; }
+      const nombres = datos.jugadores || [];
+      $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador${n === yo ? " ultimo" : ""}" data-n="${esc(n)}" type="button">Soy ${esc(n)}${n === yo ? "<small>la última vez entraste así</small>" : ""}</button>`).join("");
+      $("form-nombre").classList.toggle("oculto", datos.plazas <= 0);
+      $("l-nombre").textContent = nombres.length ? "¿Eres nuevo? Escribe tu nombre" : "Escribe tu nombre para empezar";
+      $("lleno").classList.toggle("oculto", datos.plazas > 0);
+      $("lleno").textContent = "Ya están los dos jugadores. Para jugar con otras personas, vacía la partida.";
     }
 
     function pintar() {
       if (!datos) return;
-      if (!yo || !datos.jugadores.includes(yo)) return pintarQuien();
+      if (!elegido || !yo || !datos.jugadores.includes(yo)) return pintarQuien();
       if (!fin(yo)) return pintarSalida();
       $("pantalla-quien").classList.add("oculto"); $("pantalla-salida").classList.add("oculto"); $("pantalla-lista").classList.remove("oculto");
       if (!pintado) { avisadoFin = sinTiempo(); pintado = true; }
@@ -304,7 +369,7 @@
       for (const g of [...new Set(items.map((i) => i.plato))]) {
         const del = items.filter((i) => i.plato === g), vis = del.filter(pasa).filter((i) => !i.solo || i.solo === yo);
         if (!vis.length) continue;
-        const ic = GRUPOS[g] ? GRUPOS[g][0] : "✦";
+        const ic = g === "Mesa" && esNormal() ? "🕯️" : GRUPOS[g] ? GRUPOS[g][0] : "✦";
         const misG = del.filter((i) => i.por === yo).length;
         html += `<h2 class="plato"><span>${ic} ${esc(nombreGrupo(g))}</span><small>Tuyos ${misG}/${mitadDe(g)} · ${del.filter((i) => i.por).length}/${del.length} cogidos</small></h2>`;
         const llenoComun = del.filter((i) => i.por === yo && !i.solo).length >= Math.ceil(del.filter((i) => !i.solo).length / 2);
@@ -319,6 +384,7 @@
         }
         anteriores[i.id] = i.por;
       });
+      pintarIdeas();
       tic();
       if (reveladoAntes === false && datos.revelado) fuegos();
       reveladoAntes = datos.revelado;
@@ -369,6 +435,38 @@
       return `<article class="item suyo" data-id="${esc(i.id)}">${cab}<div class="estado"><div><span class="sello suyo">Lo tiene ${esc(i.por)}</span> ${etq(i.tipo)} ${que}</div></div></article>`;
     }
 
+    function pintarIdeas() {
+      const box = $("ideas");
+      box.classList.toggle("oculto", !datos.revelado);
+      if (!datos.revelado) return;
+      if (datos.gemini && !datos.ideas && !datos.pensando && !pidiendoIdeas && !ideasPedidas) { ideasPedidas = true; pedirIdeas(false); }
+      const cab = '<h2>👩‍🍳 Ideas de Gemini</h2>';
+      if (!datos.gemini) { box.innerHTML = cab + '<p class="menu">Para pedir platos a Gemini falta poner la clave en la hoja, pestaña <b>Config → Clave Gemini</b>.</p>'; return; }
+      if (pidiendoIdeas || datos.pensando) { box.innerHTML = cab + '<p class="pensando"><i></i>Gemini está pensando platos con lo que habéis comprado…</p>'; return; }
+      const ideas = datos.ideas;
+      if (!ideas || !ideas.platos) { box.innerHTML = cab + '<button class="btn btn-oro" type="button" data-ideas="0">✨ Pedir ideas de platos</button>'; return; }
+      const lista = (a) => (a || []).map(esc).join(", ");
+      box.innerHTML = cab + (ideas.menu ? `<p class="menu">${esc(ideas.menu)}</p>` : "") +
+        ideas.platos.map((p) => `<article class="plato-idea"><span class="tag">${esc(p.tipo || "")}${p.tiempo ? " · " + esc(p.tiempo) : ""}${p.dificultad ? " · " + esc(p.dificultad) : ""}</span>
+          <h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion || "")}</p>
+          ${p.ingredientes && p.ingredientes.length ? `<div class="usa">Usa: <b>${lista(p.ingredientes)}</b></div>` : ""}
+          ${p.despensa && p.despensa.length ? `<div class="usa">De la despensa: ${lista(p.despensa)}</div>` : ""}
+          ${p.pasos && p.pasos.length ? `<details><summary>Cómo se hace</summary><ol>${p.pasos.map((x) => "<li>" + esc(x) + "</li>").join("")}</ol></details>` : ""}
+        </article>`).join("") +
+        `<button class="btn btn-sec" type="button" data-ideas="1">🔄 Otras ideas</button> <span class="meta">${ideas.fecha ? "Pedidas el " + esc(ideas.fecha) : ""}</span>`;
+    }
+
+    async function pedirIdeas(otra) {
+      if (pidiendoIdeas) return; pidiendoIdeas = true; pintarIdeas(); gen++;
+      try {
+        const d = await pedir({ accion: "sugerir", otra });
+        gen++;
+        if (d.items) recibir(d);
+        if (!d.ok) toast(d.error || "Gemini no ha respondido", true);
+      } catch (e) { toast("No he podido hablar con Gemini. Prueba otra vez.", true); }
+      pidiendoIdeas = false; pintar();
+    }
+
     function chips(i, pareja) {
       const prohibido = pareja && pareja.por && pareja.por !== yo ? pareja.tipo : "";
       const actual = i.por === yo ? i.tipo : "";
@@ -413,17 +511,24 @@
 
     document.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
-      if (t.dataset.n) { yo = t.dataset.n; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; pintado = false; return pintar(); }
+      if (t.dataset.n) { entrar(t.dataset.n); return; }
+      if (t.dataset.ideas) return pedirIdeas(t.dataset.ideas === "1");
+      if (t.hasAttribute("data-vaciar")) {
+        if (!confirmarVaciar) { confirmarVaciar = true; document.querySelectorAll("[data-vaciar]").forEach((b) => { b.classList.add("seguro"); b.textContent = "¿Seguro? Se borra todo: nombres, compra e ideas. Pulsa otra vez"; });
+          setTimeout(() => { confirmarVaciar = false; document.querySelectorAll("[data-vaciar]").forEach((b) => { b.classList.remove("seguro"); b.textContent = "🗑️ Vaciar la partida"; }); }, 5000); return; }
+        confirmarVaciar = false; document.querySelectorAll("[data-vaciar]").forEach((b) => { b.classList.remove("seguro"); b.textContent = "🗑️ Vaciar la partida"; });
+        return enviar({ accion: "vaciar" }, "Partida vaciada. ¡Empezad de nuevo!").then(() => { yo = ""; elegido = false; ideasPedidas = false; anteriores = {}; try { localStorage.removeItem(CLAVE); } catch (er) {} pintarQuien(); });
+      }
       if (t.id === "btn-salida") return enviar({ accion: "empezar" }, "¡Corre! Tienes " + datos.minutos + " minutos 🛒");
-      if (t.id === "btn-yo") { yo = ""; try { localStorage.removeItem(CLAVE); } catch (er) {} return pintarQuien(); }
+      if (t.id === "btn-yo") { elegido = false; abierto = null; return pintarQuien(); }
       if (t.dataset.f) { filtro = t.dataset.f; document.querySelectorAll(".filtro").forEach((b) => b.classList.toggle("activo", b === t)); return pintar(); }
       if (t.dataset.coger || t.dataset.cambiar) { abierto = t.dataset.coger || t.dataset.cambiar; return pintar(); }
       if (t.hasAttribute("data-cancelar")) { abierto = null; return pintar(); }
       if (t.dataset.soltar) { const it = datos.items.find((i) => i.id === t.dataset.soltar); return enviar({ accion: "soltar", id: t.dataset.soltar }, `Has soltado «${it ? it.hueco : ""}»`); }
       if (t.id === "btn-revelar") {
-        if (!confirmarRevelar) { confirmarRevelar = true; t.textContent = "¿Seguro? Pulsa otra vez para revelarlo todo"; setTimeout(() => { confirmarRevelar = false; t.textContent = TXT_REVELAR; }, 4000); return; }
-        confirmarRevelar = false; t.textContent = TXT_REVELAR;
-        return enviar({ accion: "revelar" }, "¡Revelado! Ya podéis ver toda la compra");
+        if (!confirmarRevelar) { confirmarRevelar = true; t.textContent = "¿Seguro? Pulsa otra vez para revelarlo todo"; setTimeout(() => { confirmarRevelar = false; t.textContent = txtRevelar(); }, 4000); return; }
+        confirmarRevelar = false; t.textContent = txtRevelar(); ideasPedidas = true;
+        return enviar({ accion: "revelar" }, "¡Revelado! Ya podéis ver toda la compra").then(() => { if (datos.revelado && datos.gemini && !datos.ideas) pedirIdeas(false); });
       }
     });
     document.addEventListener("input", (e) => {
@@ -433,7 +538,15 @@
       if (r && !r.disabled) r.checked = true;
     });
     document.addEventListener("change", (e) => { if (e.target.name === "tipo") { const f = e.target.closest("[data-form]"); if (f) f.dataset.manual = "1"; } });
+    function entrar(n) {
+      yo = n; elegido = true; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; pintado = false; reveladoAntes = null; pintar();
+    }
     document.addEventListener("submit", (e) => {
+      if (e.target.id === "form-nombre") {
+        e.preventDefault();
+        const n = $("nombre").value.trim(); if (!n) return;
+        return enviar({ accion: "unirse", nombre: n }).then(() => { if (datos.yo || (datos.jugadores || []).includes(n)) { $("nombre").value = ""; entrar(datos.yo || n); } });
+      }
       const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
       const id = f.dataset.form, que = f.que.value.trim(); if (!que) return;
       const it = datos.items.find((i) => i.id === id);
@@ -442,7 +555,7 @@
       enviar(it && it.por === yo ? { accion: "cambiar", id, que, tipo } : { accion: "coger", id, que, tipo }, it && it.por === yo ? "Cambiado" : `¡«${it ? it.hueco : ""}» es tuyo!`);
     });
 
-    if (!yo) pintarQuien();
+    pintarQuien();
     cargar();
     setInterval(() => { if (!document.hidden && !ocupado && !abierto) cargar(); }, 4000);
     setInterval(() => { if (datos) cuenta(); }, 30000);
