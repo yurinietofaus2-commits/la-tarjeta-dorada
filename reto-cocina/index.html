@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08080f">
+  <meta name="theme-color" content="#fbf7ee">
   <meta name="robots" content="noindex, nofollow">
   <title>Cena de Nochevieja · Reto cocina</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>">
@@ -11,185 +11,221 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* VOICE festiva y cómplice · IDEA la invitación a una cena a medianoche
-       PICTURE copas, destellos y fuegos al revelar · COLOUR negro medianoche y champán · TYPE Bodoni Moda + Jost */
-    :root { --noche:#08080f; --noche2:#13131f; --linea:rgba(217,179,108,.28); --champan:#d9b36c; --champan2:#f2dfb0;
-      --perla:#efe9dc; --suave:#a8a298; --plata:#c9cdd6; --vino:#c0605a; }
+    /* VOICE festiva y cómplice · IDEA una invitación de papel marfil para la cena de las doce
+       COLOUR marfil, tinta azul noche y oro viejo (Nochevieja) · terracota y crema (resto del año) · TYPE Bodoni Moda + Jost */
+    :root {
+      --fondo: #fbf7ee; --papel: #ffffff; --tinta: #1c2140; --suave: #5f6377; --linea: #e8dcc0; --linea2: #d9c38d;
+      --acento: #8a6417; --acento-brillo: #c89b3c; --acento-claro: #f6ecd2; --acento-texto: #ffffff;
+      --mio: #fbf3dd; --suyo: #eef0f6; --suyo-texto: #3d4466; --peligro: #a3342f; --peligro-claro: #fbe9e7;
+      --ok: #2f6b53; --ok-claro: #e3f2ea; --sombra: 0 1px 2px rgba(28,33,64,.06), 0 6px 18px rgba(28,33,64,.06);
+    }
+    body.normal { --fondo: #f8f3ec; --linea: #eadbc8; --linea2: #d6b392; --acento: #9a4a26; --acento-brillo: #c8693c; --acento-claro: #f8e6da; --mio: #fbeee4; }
     * { box-sizing: border-box; min-width: 0; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; min-height: 100dvh; color: var(--perla); font: 16px/1.5 Jost, system-ui, sans-serif; -webkit-tap-highlight-color: transparent;
-      background:
-        radial-gradient(1px 1px at 12% 18%, rgba(242,223,176,.7), transparent 60%),
-        radial-gradient(1px 1px at 78% 9%, rgba(242,223,176,.55), transparent 60%),
-        radial-gradient(1.5px 1.5px at 62% 31%, rgba(242,223,176,.45), transparent 60%),
-        radial-gradient(1px 1px at 33% 52%, rgba(201,205,214,.45), transparent 60%),
-        radial-gradient(1px 1px at 88% 64%, rgba(242,223,176,.4), transparent 60%),
-        radial-gradient(1.5px 1.5px at 7% 81%, rgba(201,205,214,.35), transparent 60%),
-        radial-gradient(ellipse 120% 60% at 50% -10%, #23203a, transparent 70%),
-        var(--noche);
-      background-attachment: fixed; }
-    .app { max-width: 620px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px max(100px, env(safe-area-inset-bottom)); }
-    .kicker { font: 500 12px Jost, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--champan); margin: 0; }
-    h1 { font: 500 38px/1.02 "Bodoni Moda", Georgia, serif; color: var(--champan2); margin: 6px 0 4px; text-wrap: balance; }
-    h1 em { font-style: italic; color: var(--champan); }
-    .sub { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
-    button { font: inherit; cursor: pointer; }
+    body { margin: 0; min-height: 100dvh; color: var(--tinta); font: 16px/1.5 Jost, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; background: var(--fondo); }
+    body:not(.normal) { background:
+        radial-gradient(3px 3px at 8% 6%, rgba(200,155,60,.55), transparent 70%),
+        radial-gradient(2px 2px at 22% 14%, rgba(28,33,64,.25), transparent 70%),
+        radial-gradient(3px 3px at 71% 4%, rgba(200,155,60,.5), transparent 70%),
+        radial-gradient(2px 2px at 88% 12%, rgba(163,52,47,.3), transparent 70%),
+        radial-gradient(2.5px 2.5px at 55% 9%, rgba(200,155,60,.4), transparent 70%),
+        radial-gradient(2px 2px at 94% 26%, rgba(200,155,60,.4), transparent 70%),
+        radial-gradient(2px 2px at 4% 30%, rgba(28,33,64,.2), transparent 70%),
+        linear-gradient(180deg, #fffdf7 0, var(--fondo) 340px); background-repeat: no-repeat; }
+    .app { max-width: 620px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px max(110px, env(safe-area-inset-bottom)); }
     .oculto { display: none !important; }
-    body.normal { --noche:#13110e; --noche2:#1e1a15; --linea:rgba(226,166,91,.3); --champan:#e2a65b; --champan2:#f6dcb6; --perla:#f1ebe2;
-      background: radial-gradient(ellipse 120% 60% at 50% -10%, #3a2a1c, transparent 70%), var(--noche); }
-    body.normal .item { background: linear-gradient(180deg, rgba(42,35,27,.92), rgba(26,22,18,.92)); }
+    button { font: inherit; cursor: pointer; color: inherit; }
+    :focus-visible { outline: 3px solid var(--acento-brillo); outline-offset: 2px; }
+    .kicker { font: 600 12px Jost, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--acento); margin: 0; }
+    h1 { font: 500 38px/1.05 "Bodoni Moda", Georgia, serif; margin: 6px 0 6px; text-wrap: balance; color: var(--tinta); }
+    h1 em { font-style: italic; color: var(--acento); }
+    h2 { font: italic 500 24px/1.2 "Bodoni Moda", Georgia, serif; margin: 0; color: var(--tinta); }
+    .sub { color: var(--suave); margin: 0; }
+    .tarjeta { background: var(--papel); border: 1px solid var(--linea); border-radius: 18px; padding: 18px; box-shadow: var(--sombra); }
+    .btn { border: 1px solid transparent; border-radius: 12px; padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform .1s, background .2s; }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .5; }
+    .btn-principal { background: var(--tinta); color: #fffdf7; }
+    .btn-acento { background: var(--acento); color: var(--acento-texto); }
+    .btn-sec { background: var(--papel); color: var(--tinta); border-color: var(--linea2); }
+    .btn-peligro { background: var(--papel); color: var(--peligro); border-color: #e7b9b5; }
+    .btn-peligro.seguro { background: var(--peligro); color: #fff; }
+    .btn-grande { width: 100%; min-height: 58px; font-size: 18px; border-radius: 16px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <canvas id="fuegos" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
   <main class="app">
-    <!-- ¿Quién eres? -->
+
+    <!-- 1 · INICIO -->
     <style>
-      .quien { text-align: center; padding-top: 11vh; }
-      .copas { font-size: 44px; margin-bottom: 8px; }
-      .quien .pregunta { font: italic 500 22px "Bodoni Moda", serif; color: var(--perla); margin-top: 26px; }
-      .jugadores { display: grid; gap: 12px; margin-top: 16px; }
-      .jugador { padding: 18px; border-radius: 16px; border: 1px solid var(--champan); background: linear-gradient(180deg, rgba(217,179,108,.12), rgba(217,179,108,.03));
-        color: var(--champan2); font: 500 26px "Bodoni Moda", serif; }
-      .jugador:active { transform: scale(.98); }
-      .jugador.ultimo { box-shadow: 0 0 0 3px rgba(242,223,176,.25); }
-      .jugador small { display: block; font: 400 13px Jost, sans-serif; color: var(--suave); margin-top: 2px; }
-      .nuevo-nombre { margin-top: 18px; text-align: left; }
-      .nuevo-nombre label { display: block; color: var(--suave); font-size: 14px; margin: 0 2px 6px; }
+      .portada { text-align: center; padding: 6vh 0 8px; }
+      .emoji { font-size: 46px; line-height: 1; }
+      .portada .sub { max-width: 30ch; margin: 0 auto; }
+      .pasos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 22px 0; padding: 0; list-style: none; }
+      .pasos li { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 8px; text-align: center; font-size: 13px; color: var(--suave); line-height: 1.3; }
+      .pasos b { display: block; font: 500 22px "Bodoni Moda", serif; color: var(--acento); margin-bottom: 4px; }
+      .bloque-titulo { font-weight: 600; margin: 0 0 10px; font-size: 15px; }
+      .jugadores { display: grid; gap: 10px; }
+      .jugador { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left; background: var(--papel); border: 1px solid var(--linea2); border-radius: 16px; padding: 14px 16px; min-height: 64px; box-shadow: var(--sombra); }
+      .jugador .nombre { font: 500 22px "Bodoni Moda", serif; }
+      .jugador .estado-j { font-size: 13px; color: var(--suave); text-align: right; }
+      .jugador.ultimo { border-color: var(--acento-brillo); box-shadow: 0 0 0 3px var(--acento-claro); }
+      .jugador .flecha { color: var(--acento); font-size: 20px; }
+      .nuevo-nombre { margin-top: 14px; }
+      .nuevo-nombre label { display: block; font-weight: 600; margin: 0 0 8px; font-size: 15px; }
       .fila-nombre { display: flex; gap: 8px; }
-      .fila-nombre input { flex: 1; font: 18px Jost, sans-serif; padding: 14px; border-radius: 14px; border: 1px solid var(--champan); background: rgba(8,8,15,.7); color: var(--perla); }
-      .fila-nombre input:focus { outline: 2px solid var(--champan2); outline-offset: 1px; }
-      .fila-nombre .btn { min-height: 52px; padding: 0 20px; font-size: 16px; }
-      .lleno { color: var(--suave); font-size: 14px; margin-top: 16px; }
-      .vaciar { margin: 34px auto 0; display: block; background: none; border: 1px dashed rgba(192,96,90,.55); color: #e3a19b; border-radius: 12px; padding: 10px 16px; font-size: 14px; min-height: 44px; }
-      .vaciar.seguro { background: rgba(192,96,90,.2); color: #ffd5cf; border-style: solid; }
+      .campo { flex: 1; font: 17px Jost, sans-serif; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--linea2); background: var(--papel); color: var(--tinta); min-height: 52px; }
+      .campo:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-claro); }
+      .nota { font-size: 13px; color: var(--suave); }
+      .lleno { font-size: 14px; color: var(--suave); margin: 12px 0 0; }
+      .pie-portada { margin-top: 28px; text-align: center; }
     </style>
-    <section id="pantalla-quien" class="quien oculto">
-      <div class="copas" aria-hidden="true" id="emoji-tema">🥂</div>
-      <p class="kicker k-tema">Reto cocina · Nochevieja</p>
-      <h1 class="t-tema">La cena de <em>las doce</em></h1>
-      <p class="sub">Cada uno compra sus huecos y nadie sabe lo del otro hasta el final.</p>
-      <p class="pregunta">¿Quién eres?</p>
-      <div class="jugadores" id="jugadores"></div>
-      <form class="nuevo-nombre oculto" id="form-nombre" autocomplete="off">
-        <label for="nombre" id="l-nombre">Escribe tu nombre</label>
-        <div class="fila-nombre"><input id="nombre" name="nombre" maxlength="20" placeholder="Tu nombre" required>
-        <button class="btn btn-oro" type="submit">Entrar</button></div>
-      </form>
-      <p class="lleno oculto" id="lleno"></p>
-      <button class="vaciar" type="button" data-vaciar>🗑️ Vaciar la partida</button>
-    </section>
-
-    <!-- Salida -->
-    <style>
-      .salida { text-align: center; padding-top: 9vh; }
-      .reglas { text-align: left; margin: 22px auto 26px; padding: 16px 18px; border: 1px solid var(--linea); border-radius: 16px; background: rgba(19,19,31,.8); max-width: 440px; }
-      .reglas li { margin: 6px 0; color: var(--perla); }
-      .reglas b { color: var(--champan2); }
-      .btn-salida { width: 100%; max-width: 440px; min-height: 60px; font-size: 19px; border-radius: 16px; }
-      .reloj-grande { font: 500 64px/1 "Bodoni Moda", serif; color: var(--champan2); margin: 18px 0 0; font-variant-numeric: tabular-nums; }
-    </style>
-    <section id="pantalla-salida" class="salida oculto">
-      <p class="kicker k-tema">Reto cocina · Nochevieja</p>
-      <h1 id="hola">Hola</h1>
-      <div class="reloj-grande" id="reloj-salida">15:00</div>
-      <ul class="reglas" id="reglas"></ul>
-      <button class="btn btn-oro btn-salida" id="btn-salida" type="button">🛒 ¡A por los ingredientes!</button>
-    </section>
-
-    <!-- Lista -->
-    <style>
-      .cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-      .yo { font-size: 13px; color: var(--champan2); background: none; border: 1px solid var(--linea); border-radius: 999px; padding: 7px 12px; white-space: nowrap; margin-top: 2px; min-height: 36px; }
-      .cuenta { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 16px; padding: 7px 13px; border-radius: 999px;
-        border: 1px solid var(--linea); color: var(--champan2); font-size: 14px; background: rgba(217,179,108,.06); }
-      .cuenta b { font-weight: 600; font-variant-numeric: tabular-nums; }
-      .reloj { position: sticky; top: 0; z-index: 15; margin: 8px -16px 10px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-        background: rgba(8,8,15,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
-      .reloj .tiempo { font: 500 30px/1 "Bodoni Moda", serif; color: var(--champan2); font-variant-numeric: tabular-nums; }
-      .reloj.poco .tiempo { color: var(--vino); }
-      .reloj.fin .tiempo { color: var(--suave); }
-      .reloj small { color: var(--suave); font-size: 13px; text-align: right; }
-      .marcador { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
-      .dato { border: 1px solid var(--linea); border-radius: 14px; padding: 10px 6px; text-align: center; background: rgba(19,19,31,.75); }
-      .dato b { display: block; font: 500 28px "Bodoni Moda", serif; color: var(--champan2); line-height: 1.1; font-variant-numeric: tabular-nums; }
-      .dato span { font-size: 12px; color: var(--suave); }
-      .barra { height: 4px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; display: flex; margin-bottom: 14px; }
-      .barra i { display: block; height: 100%; transition: width .4s; }
-      .barra .b1 { background: var(--champan); } .barra .b2 { background: var(--plata); }
-      .filtros { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
-      .filtro { flex: none; border: 1px solid var(--linea); background: transparent; color: var(--perla); border-radius: 999px; padding: 8px 15px; font-size: 14px; min-height: 40px; }
-      .filtro.activo { background: var(--champan); color: var(--noche); border-color: var(--champan); font-weight: 600; }
-      .plato { margin: 26px 2px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-      .plato span { font: italic 500 24px "Bodoni Moda", serif; color: var(--champan2); }
-      .plato small { font-size: 13px; color: var(--suave); white-space: nowrap; }
-      .item { border: 1px solid var(--linea); background: linear-gradient(180deg, rgba(30,28,46,.92), rgba(19,19,31,.92)); border-radius: 16px;
-        padding: 14px 15px; margin-bottom: 9px; transition: border-color .3s, background .3s; }
-      .item.mio { border-color: rgba(217,179,108,.7); background: linear-gradient(180deg, rgba(217,179,108,.14), rgba(19,19,31,.92)); }
-      .item.suyo { opacity: .82; }
-      .item.bloq { opacity: .55; }
-      .item.nuevo { animation: destello 1.6s ease; }
-      @keyframes destello { 0%,40% { border-color: var(--champan2); box-shadow: 0 0 0 3px rgba(242,223,176,.25); } 100% { box-shadow: none; } }
-      .fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-      .hueco { font-weight: 600; font-size: 17px; color: var(--perla); }
-      .pista { font-size: 14px; color: var(--suave); margin-top: 2px; }
-      .liga { font-size: 13px; color: var(--champan); margin-top: 6px; }
-      .btn { border: none; border-radius: 12px; padding: 10px 15px; min-height: 44px; font-weight: 600; font-size: 14px; white-space: nowrap; }
-      .btn-coger { background: var(--champan); color: var(--noche); }
-      .btn-sec { background: transparent; color: var(--champan2); border: 1px solid var(--linea); }
-      .btn-oro { background: linear-gradient(180deg, var(--champan2), var(--champan)); color: var(--noche); }
-      .btn:disabled { opacity: .5; }
-      .estado { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: space-between; }
-      .sello { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; padding: 3px 10px; border-radius: 999px; font-size: 12px; letter-spacing: .02em; }
-      .sello.mio { background: rgba(217,179,108,.2); color: var(--champan2); }
-      .sello.suyo { background: rgba(201,205,214,.14); color: var(--plata); }
-      .que { font: italic 500 19px "Bodoni Moda", serif; color: var(--champan2); overflow-wrap: anywhere; }
-      .que.secreto { font: 400 14px Jost, sans-serif; color: var(--suave); font-style: normal; }
-      .acciones { display: flex; gap: 6px; }
-      .form { margin-top: 12px; display: grid; gap: 8px; }
-      .form input { width: 100%; font: 16px Jost, sans-serif; padding: 13px; border-radius: 12px; border: 1px solid var(--linea); background: rgba(8,8,15,.7); color: var(--perla); }
-      .form input::placeholder { color: #77736c; }
-      .form input:focus { outline: none; border-color: var(--champan); }
-      .form .nota { font-size: 12px; color: var(--suave); }
-      .form .acciones { justify-content: flex-end; }
-      .sello.tipo { background: rgba(120,190,170,.16); color: #a9e0cf; }
-      .sello.dos { background: rgba(217,179,108,.16); color: var(--champan); font-size: 11px; vertical-align: 2px; }
-      .liga b { color: var(--champan2); font-weight: 600; }
-      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
-      .chip { position: relative; border: 1px solid var(--linea); border-radius: 999px; padding: 9px 13px; font-size: 14px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
-      .chip input { position: absolute; opacity: 0; pointer-events: none; }
-      .chip:has(input:checked) { background: var(--champan); color: var(--noche); border-color: var(--champan); font-weight: 600; }
-      .chip:has(input:focus-visible) { outline: 2px solid var(--champan2); outline-offset: 2px; }
-      .chip.no { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
-      .vacio { text-align: center; color: var(--suave); padding: 30px 10px; font-style: italic; }
-      .ideas { margin: 18px 0 6px; padding: 16px; border: 1px solid var(--champan); border-radius: 18px; background: linear-gradient(180deg, rgba(217,179,108,.12), rgba(19,19,31,.9)); }
-      .ideas h2 { font: italic 500 24px "Bodoni Moda", serif; color: var(--champan2); margin: 0 0 4px; }
-      .ideas .menu { color: var(--perla); margin: 6px 0 12px; }
-      .ideas .meta { color: var(--suave); font-size: 12px; }
-      .plato-idea { border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: rgba(8,8,15,.55); }
-      .plato-idea h3 { margin: 0; font-size: 17px; color: var(--perla); }
-      .plato-idea .tag { font-size: 12px; color: var(--champan); letter-spacing: .04em; }
-      .plato-idea p { margin: 6px 0; color: #d6d0c4; font-size: 15px; }
-      .plato-idea .usa { font-size: 13px; color: var(--suave); }
-      .plato-idea .usa b { color: var(--champan2); font-weight: 500; }
-      .plato-idea details { margin-top: 6px; }
-      .plato-idea summary { cursor: pointer; color: var(--champan2); font-size: 14px; min-height: 32px; display: flex; align-items: center; }
-      .plato-idea ol { margin: 6px 0 0; padding-left: 20px; color: #d6d0c4; font-size: 14px; }
-      .pensando { display: flex; align-items: center; gap: 10px; color: var(--perla); }
-      .pensando i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--champan); border-top-color: transparent; animation: gira 1s linear infinite; flex: none; }
-      @keyframes gira { to { transform: rotate(360deg); } }
-    </style>
-    <section id="pantalla-lista" class="oculto">
-      <div class="cabecera">
-        <div>
-          <p class="kicker k-tema">Reto cocina · Nochevieja</p>
-          <h1 class="t-tema">La cena de <em>las doce</em></h1>
-        </div>
-        <button class="yo" id="btn-yo" type="button"></button>
+    <section id="p-inicio" class="oculto" aria-labelledby="t-inicio">
+      <div class="portada">
+        <div class="emoji" id="emoji-tema" aria-hidden="true">🥂</div>
+        <p class="kicker k-tema">Reto cocina · Nochevieja</p>
+        <h1 id="t-inicio" class="t-tema">La cena de <em>las doce</em></h1>
+        <p class="sub">Cada uno compra su parte en secreto y luego cocináis juntos lo que haya salido.</p>
       </div>
-      <div class="reloj" id="reloj" role="timer"></div>
-      <div class="cuenta" id="cuenta" aria-live="off"></div>
+      <ol class="pasos">
+        <li><b>1</b>Escribe tu nombre</li>
+        <li><b>2</b>Lee las reglas y sal a comprar</li>
+        <li><b>3</b>Revelad y cocinad</li>
+      </ol>
+      <div class="tarjeta">
+        <p class="bloque-titulo" id="t-jugadores">¿Quién eres?</p>
+        <div class="jugadores" id="jugadores"></div>
+        <form class="nuevo-nombre oculto" id="form-nombre" autocomplete="off">
+          <label for="nombre" id="l-nombre">Escribe tu nombre</label>
+          <div class="fila-nombre"><input class="campo" id="nombre" name="nombre" maxlength="20" placeholder="Tu nombre" required>
+          <button class="btn btn-principal" type="submit">Entrar</button></div>
+          <p class="nota" id="n-nombre" style="margin:8px 2px 0"></p>
+        </form>
+        <p class="lleno oculto" id="lleno"></p>
+      </div>
+      <div class="pie-portada"><button class="btn btn-peligro" type="button" data-vaciar>🗑️ Empezar una partida nueva</button></div>
+    </section>
+
+    <!-- 2 · INSTRUCCIONES -->
+    <style>
+      .volver { background: none; border: none; color: var(--suave); padding: 8px 0; min-height: 44px; font-size: 15px; }
+      .instr-cab { text-align: center; margin: 4px 0 18px; }
+      .reloj-grande { font: 500 60px/1 "Bodoni Moda", serif; color: var(--acento); margin: 12px 0 4px; font-variant-numeric: tabular-nums; }
+      .reglas { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+      .reglas li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+      .reglas .ic { font-size: 20px; line-height: 1.3; }
+      .reglas b { color: var(--tinta); }
+      .cta-salida { margin-top: 18px; }
+      .aviso-otro { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--suave); }
+    </style>
+    <section id="p-instr" class="oculto" aria-labelledby="hola">
+      <button class="volver" type="button" data-salir>← No soy yo</button>
+      <div class="instr-cab">
+        <p class="kicker k-tema">Reto cocina · Nochevieja</p>
+        <h1 id="hola">Hola</h1>
+        <div class="reloj-grande" id="reloj-salida">15:00</div>
+        <p class="sub" id="sub-instr">para hacer tu compra</p>
+      </div>
+      <div class="tarjeta"><ul class="reglas" id="reglas"></ul></div>
+      <div class="cta-salida"><button class="btn btn-principal btn-grande" id="btn-salida" type="button">🛒 ¡A por los ingredientes!</button></div>
+      <p class="aviso-otro" id="aviso-otro"></p>
+    </section>
+
+    <!-- 3 · LISTA -->
+    <style>
+      .barra-top { position: sticky; top: 0; z-index: 15; margin: -6px -16px 12px; padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+        background: rgba(251,247,238,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+      body.normal .barra-top { background: rgba(248,243,236,.94); }
+      .yo { display: inline-flex; align-items: center; gap: 6px; background: var(--papel); border: 1px solid var(--linea2); border-radius: 999px; padding: 6px 12px; min-height: 40px; font-weight: 600; font-size: 14px; }
+      .reloj { flex: 1; text-align: center; line-height: 1.1; }
+      .reloj .tiempo { font: 500 28px "Bodoni Moda", serif; font-variant-numeric: tabular-nums; color: var(--tinta); }
+      .reloj.poco .tiempo { color: var(--peligro); }
+      .reloj small { display: block; font-size: 12px; color: var(--suave); }
+      .btn-terminar { padding: 8px 12px; min-height: 40px; font-size: 14px; }
+      .menu { position: absolute; left: 16px; top: 58px; z-index: 30; background: var(--papel); border: 1px solid var(--linea2); border-radius: 14px; box-shadow: 0 12px 30px rgba(28,33,64,.18); padding: 6px; min-width: 250px; }
+      .menu button { display: block; width: 100%; text-align: left; background: none; border: none; border-radius: 10px; padding: 12px 12px; min-height: 44px; font-size: 15px; }
+      .menu button:hover { background: var(--acento-claro); }
+      .menu .peligro { color: var(--peligro); }
+      .menu .peligro.seguro { background: var(--peligro); color: #fff; }
+      .cuenta { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--acento-claro); color: var(--acento); font-size: 13px; font-weight: 500; margin-bottom: 12px; }
+      .banner { border-radius: 16px; padding: 16px; margin: 0 0 14px; border: 1px solid; }
+      .banner h3 { margin: 0 0 4px; font-size: 17px; }
+      .banner p { margin: 0 0 12px; font-size: 15px; color: var(--suave); }
+      .banner .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+      .banner.fin { background: var(--peligro-claro); border-color: #efc5c0; }
+      .banner.listo { background: var(--ok-claro); border-color: #bcdccb; }
+      .marcador { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 10px; }
+      .dato { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 6px; text-align: center; }
+      .dato b { display: block; font: 500 26px "Bodoni Moda", serif; line-height: 1.1; font-variant-numeric: tabular-nums; }
+      .dato span { font-size: 12px; color: var(--suave); }
+      .barra { height: 6px; border-radius: 99px; background: #efe7d4; overflow: hidden; display: flex; margin-bottom: 14px; }
+      .barra i { display: block; height: 100%; transition: width .4s; }
+      .barra .b1 { background: var(--acento-brillo); } .barra .b2 { background: #8d93b3; }
+      .filtros { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .filtro { flex: none; border: 1px solid var(--linea2); background: var(--papel); border-radius: 999px; padding: 8px 15px; font-size: 14px; min-height: 40px; }
+      .filtro.activo { background: var(--tinta); color: #fffdf7; border-color: var(--tinta); font-weight: 600; }
+      .plato { margin: 24px 2px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+      .plato small { font-size: 13px; color: var(--suave); white-space: nowrap; }
+      .item { background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; padding: 14px 15px; margin-bottom: 9px; box-shadow: 0 1px 2px rgba(28,33,64,.04); transition: border-color .3s, background .3s; }
+      .item.mio { background: var(--mio); border-color: var(--linea2); }
+      .item.suyo { background: var(--suyo); border-color: #dde1ee; }
+      .item.bloq { opacity: .6; }
+      .item.nuevo { animation: destello 1.6s ease; }
+      @keyframes destello { 0%,40% { box-shadow: 0 0 0 4px var(--acento-claro); border-color: var(--acento-brillo); } 100% { box-shadow: none; } }
+      .fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .hueco { font-weight: 600; font-size: 17px; }
+      .pista { font-size: 14px; color: var(--suave); margin-top: 2px; }
+      .liga { font-size: 13px; color: var(--acento); margin-top: 8px; }
+      .liga b { font-weight: 600; }
+      .estado { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: space-between; }
+      .sello { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+      .sello.mio { background: var(--acento); color: #fff; }
+      .sello.suyo { background: #dde1ee; color: var(--suyo-texto); }
+      .sello.tipo { background: #e0f0ea; color: #24604a; }
+      .sello.dos { background: var(--acento-claro); color: var(--acento); font-size: 11px; vertical-align: 2px; }
+      .que { font: italic 500 19px "Bodoni Moda", serif; overflow-wrap: anywhere; }
+      .que.secreto { font: 400 14px Jost, sans-serif; color: var(--suave); }
+      .acciones { display: flex; gap: 6px; }
+      .form { margin-top: 12px; display: grid; gap: 10px; }
+      .form .acciones { justify-content: flex-end; }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chip { position: relative; border: 1px solid var(--linea2); background: var(--papel); border-radius: 999px; padding: 9px 13px; font-size: 14px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; }
+      .chip input { position: absolute; opacity: 0; pointer-events: none; }
+      .chip:has(input:checked) { background: var(--tinta); color: #fff; border-color: var(--tinta); font-weight: 600; }
+      .chip:has(input:focus-visible) { outline: 3px solid var(--acento-brillo); outline-offset: 2px; }
+      .chip.no { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+      .vacio { text-align: center; color: var(--suave); padding: 30px 10px; font-style: italic; }
+      .ideas { margin: 0 0 16px; padding: 18px; }
+      .ideas .menu-txt { margin: 8px 0 12px; }
+      .plato-idea { border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; margin: 10px 0; background: var(--fondo); }
+      .plato-idea h3 { margin: 2px 0 0; font-size: 17px; }
+      .plato-idea .tag { font-size: 12px; color: var(--acento); font-weight: 600; letter-spacing: .03em; }
+      .plato-idea p { margin: 6px 0; font-size: 15px; }
+      .plato-idea .usa { font-size: 13px; color: var(--suave); }
+      .plato-idea .usa b { color: var(--tinta); font-weight: 500; }
+      .plato-idea summary { cursor: pointer; color: var(--acento); font-size: 14px; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+      .plato-idea ol { margin: 4px 0 0; padding-left: 20px; font-size: 14px; }
+      .pensando { display: flex; align-items: center; gap: 10px; }
+      .pensando i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--acento-brillo); border-top-color: transparent; animation: gira 1s linear infinite; flex: none; }
+      @keyframes gira { to { transform: rotate(360deg); } }
+      .meta { color: var(--suave); font-size: 12px; margin-left: 6px; }
+    </style>
+    <section id="p-lista" class="oculto">
+      <div class="barra-top">
+        <button class="yo" id="btn-yo" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="reloj" id="reloj" role="timer"></div>
+        <button class="btn btn-sec btn-terminar" id="btn-terminar" type="button">He terminado</button>
+      </div>
+      <div class="menu oculto" id="menu" role="menu">
+        <button type="button" role="menuitem" data-salir>👤 Cambiar de jugador</button>
+        <button type="button" role="menuitem" data-reiniciar id="m-reiniciar">⏱ Reiniciar mi tiempo</button>
+        <button type="button" role="menuitem" class="peligro" data-vaciar>🗑️ Empezar una partida nueva</button>
+      </div>
+      <div class="cuenta" id="cuenta"></div>
+      <div id="banner"></div>
+      <section id="ideas" class="tarjeta ideas oculto" aria-live="polite"></section>
       <div class="marcador" aria-live="polite">
         <div class="dato"><b id="n-mios">0</b><span>Tuyos</span></div>
         <div class="dato"><b id="n-suyos">0</b><span id="l-suyos">Suyos</span></div>
@@ -202,32 +238,29 @@
         <button class="filtro" data-f="mios" type="button">Míos</button>
         <button class="filtro" data-f="suyos" type="button" id="f-suyos">Suyos</button>
       </div>
-      <section id="ideas" class="ideas oculto" aria-live="polite"></section>
       <div id="lista"></div>
-      <button class="vaciar" type="button" data-vaciar>🗑️ Vaciar la partida</button>
     </section>
 
-    <!-- Revelar y avisos -->
+    <!-- Avisos -->
     <style>
-      .pie { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(8,8,15,.96) 38%); z-index: 20; }
-      .pie .btn { width: 100%; max-width: 620px; display: block; margin: 0 auto; font-size: 16px; min-height: 52px; border-radius: 14px; }
-      .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 66px); transform: translate(-50%, calc(-100% - 60px)); visibility: hidden; background: var(--champan2); color: var(--noche);
-        padding: 12px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); font-weight: 600; z-index: 50; transition: transform .35s, visibility .35s; max-width: 92vw; text-align: center; }
+      .pie { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(251,247,238,0), var(--fondo) 40%); z-index: 20; }
+      .pie .btn { width: 100%; max-width: 620px; display: block; margin: 0 auto; min-height: 54px; border-radius: 14px; font-size: 16px; box-shadow: var(--sombra); }
+      .toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 70px); transform: translate(-50%, calc(-100% - 80px)); visibility: hidden; background: var(--tinta); color: #fffdf7;
+        padding: 12px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(28,33,64,.25); font-weight: 500; z-index: 50; transition: transform .35s, visibility .35s; max-width: 92vw; text-align: center; }
       .toast.ver { transform: translate(-50%, 0); visibility: visible; }
-      .toast.error { background: #f3d6d3; color: #7c2721; }
-      .aviso { border: 1px dashed var(--champan); border-radius: 14px; padding: 16px; margin-top: 30px; text-align: center; background: rgba(19,19,31,.8); }
+      .toast.error { background: var(--peligro); }
+      .cargando { text-align: center; padding-top: 30vh; color: var(--suave); }
     </style>
-    <div class="pie oculto" id="pie"><button class="btn btn-oro" id="btn-revelar" type="button">🥂 Revelar lo que ha comprado cada uno</button></div>
+    <p class="cargando" id="cargando">Cargando la lista…</p>
+    <div class="pie oculto" id="pie"><button class="btn btn-principal" id="btn-revelar" type="button"></button></div>
     <div class="toast" id="toast" role="status"></div>
-    <div class="aviso oculto" id="aviso"></div>
   </main>
 
   <script>
   {
     const API = "https://script.google.com/macros/s/AKfycbwwFsH2hnjC0zTdHQ4_BP-pbduAEuz3k0UTlPAQ4vpFpO6vMg9YsB5H0ewrFmJDOyzT/exec";
     const GRUPOS = { Entrante: ["✨", "Para abrir boca"], Principal: ["🍽️", "El plato fuerte"], Postre: ["🍰", "El dulce final"],
-      Brindis: ["🥂", "Las bebidas"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🎉", "La mesa y el cotillón"],
-      Reto: ["🃏", "El comodín"] };
+      Brindis: ["🥂", "Las bebidas"], Campanadas: ["🔔", "Las campanadas"], Sorpresa: ["🎁", "La sorpresa"], Mesa: ["🎉", "La mesa y el cotillón"], Reto: ["🃏", "El comodín"] };
     const ETQ = { tierra: "🐄 De tierra", mar: "🌊 De mar", huerto: "🌱 Del huerto" };
     var TIPOS = {
       mar: ['pescad', 'pez', 'salmon', 'atun', 'bacalao', 'merluza', 'lubina', 'dorada', 'rape', 'sardin', 'anchoa', 'boqueron', 'gamba', 'langostin', 'cigala', 'bogavante', 'langosta', 'mejillon', 'almeja', 'berberecho', 'navaja', 'vieira', 'zamburi', 'ostra', 'pulpo', 'calamar', 'sepia', 'chipiron', 'puntilla', 'marisco', 'caviar', 'hueva', 'surimi', 'cangrejo', 'centollo', 'buey de mar', 'necora', 'percebe', 'erizo', 'trucha', 'emperador', 'rodaballo', 'lenguado', 'caballa', 'bonito', 'mero', 'besugo', 'kokotxa', 'cocochas', 'angula', 'gula', 'carabinero', 'quisquilla', 'bacaladilla', 'sushi', 'tartar de atun', 'bonito'],
@@ -245,16 +278,43 @@
       return '';
     }
     
-    const MEDIANOCHE = new Date("2027-01-01T00:00:00+01:00");
     const CLAVE = "reto-cocina-jugador";
     const $ = (id) => document.getElementById(id);
-    let yo = ""; try { yo = localStorage.getItem(CLAVE) || ""; } catch (e) {}
-    let gen = 0, desfase = 0, avisadoFin = false, pintado = false, datos = null, filtro = "todos", abierto = null, ocupado = false, anteriores = {}, reveladoAntes = null, confirmarRevelar = false;
-
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const nombreGrupo = (g) => (g === "Mesa" && esNormal() ? "La mesa" : GRUPOS[g] ? GRUPOS[g][1] : g);
+    let yo = ""; try { yo = localStorage.getItem(CLAVE) || ""; } catch (e) {}
+    let datos = null, elegido = false, filtro = "todos", abierto = null, ocupado = false, gen = 0, desfase = 0;
+    let anteriores = {}, reveladoAntes = null, avisadoFin = false, pintado = false, pidiendoIdeas = false, ideasPedidas = false;
+    const dobles = {}; // confirmaciones de doble toque
+
+    // ---------- utilidades ----------
     const esNormal = () => datos && datos.temporada === "normal";
-    let elegido = false, confirmarVaciar = false, pidiendoIdeas = false, ideasPedidas = false;
+    const nombreGrupo = (g) => (g === "Mesa" && esNormal() ? "La mesa" : GRUPOS[g] ? GRUPOS[g][1] : g);
+    const iconoGrupo = (g) => (g === "Mesa" && esNormal() ? "🕯️" : GRUPOS[g] ? GRUPOS[g][0] : "✦");
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const otroDe = () => (datos.jugadores || []).find((n) => n !== yo) || "";
+    const ahora = () => Date.now() + desfase;
+    const fin = (j) => (datos.inicios && datos.inicios[j] ? datos.inicios[j] + datos.minutos * 60000 : 0);
+    const restante = (j) => (fin(j) ? Math.max(0, fin(j) - ahora()) : null); // null = no ha empezado
+    const mmss = (ms) => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    const sinTiempo = () => restante(yo) === 0;
+    const estadoDe = (j) => { const r = restante(j); return r === null ? "espera" : r === 0 ? "fin" : "compra"; };
+    const ambosTerminados = () => datos.jugadores.length === 2 && datos.jugadores.every((j) => estadoDe(j) === "fin");
+
+    function toast(msg, error) {
+      const t = $("toast"); t.textContent = msg; t.classList.toggle("error", !!error); t.classList.add("ver");
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("ver"), 3000);
+    }
+    // botón que pide un segundo toque para confirmar
+    function doble(clave, botones, textoConfirmar, alConfirmar) {
+      if (!dobles[clave]) {
+        dobles[clave] = botones.map((b) => [b, b.innerHTML]);
+        botones.forEach((b) => { b.classList.add("seguro"); b.textContent = textoConfirmar; });
+        setTimeout(() => { (dobles[clave] || []).forEach(([b, h]) => { b.classList.remove("seguro"); b.innerHTML = h; }); delete dobles[clave]; }, 4500);
+        return;
+      }
+      dobles[clave].forEach(([b, h]) => { b.classList.remove("seguro"); b.innerHTML = h; }); delete dobles[clave];
+      alConfirmar();
+    }
 
     function tema() {
       const n = esNormal();
@@ -263,117 +323,131 @@
       document.querySelectorAll(".t-tema").forEach((e) => (e.innerHTML = n ? "La cena <em>a cuatro manos</em>" : "La cena de <em>las doce</em>"));
       $("emoji-tema").textContent = n ? "🍳" : "🥂";
       document.title = n ? "Reto cocina" : "Cena de Nochevieja · Reto cocina";
-      $("cuenta").classList.toggle("oculto", n);
-      if (!confirmarRevelar) $("btn-revelar").textContent = txtRevelar();
+      document.querySelector('meta[name="theme-color"]').content = n ? "#f8f3ec" : "#fbf7ee";
     }
-    const txtRevelar = () => (esNormal() ? "🍽️ Revelar lo que ha comprado cada uno" : "🥂 Revelar lo que ha comprado cada uno");
-
-    function toast(msg, error) {
-      const t = $("toast"); t.textContent = msg; t.classList.toggle("error", !!error); t.classList.add("ver");
-      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("ver"), 2800);
-    }
-    function aviso(html) { const a = $("aviso"); a.innerHTML = html; a.classList.remove("oculto"); }
 
     function cuenta() {
-      const ms = MEDIANOCHE - Date.now(), el = $("cuenta");
-      if (ms <= 0) { el.innerHTML = "🎆 <b>¡Feliz 2027!</b>"; return; }
+      const el = $("cuenta");
+      if (esNormal()) { el.classList.add("oculto"); return; }
+      el.classList.remove("oculto");
+      const ms = new Date(new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0), 0, 1) - Date.now();
+      if (ms <= 0 || ms > 7 * 864e5) { el.innerHTML = "🎆 ¡Feliz año nuevo!"; return; }
       const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
       el.innerHTML = "🔔 Faltan <b>" + (d ? d + " d " : "") + h + " h " + String(m).padStart(2, "0") + " min</b> para las campanadas";
     }
 
+    // ---------- red ----------
     async function pedir(cuerpo) {
       const r = cuerpo
         ? await fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ jugador: yo }, cuerpo)) })
         : await fetch(API + "?jugador=" + encodeURIComponent(yo) + "&t=" + Date.now());
       return r.json();
     }
-
+    function recibir(d) { datos = d; if (d.ahora) desfase = d.ahora - Date.now(); tema(); }
     async function cargar() {
       try {
-        const g = gen;
-        const d = await pedir();
+        const g = gen, d = await pedir();
         if (g !== gen) return; // llegó una lista vieja mientras se guardaba algo
-        if (d && d.items) { recibir(d); $("aviso").classList.add("oculto"); if (!abierto) pintar(); }
-      } catch (e) { if (!datos) aviso("No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…"); }
+        if (d && d.items) { recibir(d); if (!abierto) pintar(); }
+      } catch (e) { if (!datos) $("cargando").textContent = "No consigo conectar con la lista. ¿Tienes cobertura? Lo reintento solo…"; }
+    }
+    async function enviar(cuerpo, ok) {
+      if (ocupado) return; ocupado = true;
+      document.querySelectorAll(".btn").forEach((b) => (b.disabled = true));
+      try {
+        gen++; const d = await pedir(cuerpo); gen++;
+        if (d.items) recibir(d);
+        if (d.ok) { abierto = null; if (ok) toast(ok); } else toast(d.error || "Algo ha fallado", true);
+        return d;
+      } catch (e) { toast("Sin conexión. Inténtalo otra vez.", true); }
+      finally { ocupado = false; document.querySelectorAll(".btn").forEach((b) => (b.disabled = false)); pintar(); }
     }
 
-    function recibir(d) { datos = d; if (d.ahora) desfase = d.ahora - Date.now(); tema(); }
-    const ahora = () => Date.now() + desfase;
-    const fin = (j) => (datos.inicios && datos.inicios[j] ? datos.inicios[j] + datos.minutos * 60000 : 0);
-    const restante = (j) => (fin(j) ? Math.max(0, fin(j) - ahora()) : null);
-    const mmss = (ms) => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
-    const sinTiempo = () => restante(yo) === 0;
-    const mitadDe = (g) => { const del = datos.items.filter((i) => i.plato === g);
-      return Math.ceil(del.filter((i) => !i.solo).length / 2) + del.filter((i) => i.solo === yo).length; };
-
-    function compartidos() {
-      const n = [...new Set(datos.items.filter((i) => i.solo).map((i) => i.hueco))].map((h) => "<b>" + esc(h.charAt(0).toLowerCase() + h.slice(1)) + "</b>");
-      if (!n.length) return "";
-      const t = n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : n[0];
-      return t.replace(/^<b>(.)/, (m, c) => "<b>" + c.toUpperCase());
-    }
-
-    function pintarSalida() {
-      ["pantalla-quien", "pantalla-lista", "pie"].forEach((k) => $(k).classList.add("oculto")); $("pantalla-salida").classList.remove("oculto");
-      const otro = datos.jugadores.find((n) => n !== yo) || "el otro";
-      $("hola").innerHTML = "Hola, <em>" + esc(yo) + "</em>";
-      $("reloj-salida").textContent = mmss(datos.minutos * 60000);
-      $("reglas").innerHTML = `<li>Tienes <b>${datos.minutos} minutos</b> para hacer tu compra.</li>
-        <li>De cada plato te quedas <b>la mitad</b> de los huecos; la otra mitad es de ${esc(otro)}.</li>
-        <li>Al coger un hueco escribe <b>qué has comprado</b>. ${esc(otro)} no lo verá hasta el final.</li>
-        <li>La <b>proteína</b> del entrante y la del principal no pueden ser del mismo, ni las dos de tierra, de mar o del huerto.</li>
-        ${compartidos() ? `<li>${compartidos()} lo compráis <b>los dos</b>.</li>` : ""}
-        <li>Cuando se acabe el tiempo, la lista se cierra.</li>`;
-    }
-
-    function tic() {
-      if (!datos || !yo || $("pantalla-lista").classList.contains("oculto")) return;
-      const r = restante(yo), el = $("reloj"), otro = datos.jugadores.find((n) => n !== yo) || "";
-      const ro = restante(otro);
-      const deOtro = !otro ? "Esperando al otro jugador" : ro === null ? `${esc(otro)} aún no ha salido` : ro === 0 ? `${esc(otro)} ya ha terminado` : `${esc(otro)}: ${mmss(ro)}`;
-      el.className = "reloj" + (r === 0 ? " fin" : r < 120000 ? " poco" : "");
-      el.innerHTML = `<span class="tiempo">${r === 0 ? "⏱ Tiempo" : "⏱ " + mmss(r)}</span><small>${r === 0 ? "Se acabó tu compra<br>" : ""}${deOtro}</small>`;
-      if (r === 0 && !avisadoFin) { avisadoFin = true; abierto = null; toast("⏱ ¡Se acabó el tiempo! Lista cerrada"); pintar(); }
-    }
-
-    function pintarQuien() {
-      $("pantalla-salida").classList.add("oculto");
-      $("pantalla-quien").classList.remove("oculto"); $("pantalla-lista").classList.add("oculto"); $("pie").classList.add("oculto");
-      if (!datos) { $("jugadores").innerHTML = '<p class="vacio">Cargando…</p>'; return; }
-      const nombres = datos.jugadores || [];
-      $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador${n === yo ? " ultimo" : ""}" data-n="${esc(n)}" type="button">Soy ${esc(n)}${n === yo ? "<small>la última vez entraste así</small>" : ""}</button>`).join("");
-      $("form-nombre").classList.toggle("oculto", datos.plazas <= 0);
-      $("l-nombre").textContent = nombres.length ? "¿Eres nuevo? Escribe tu nombre" : "Escribe tu nombre para empezar";
-      $("lleno").classList.toggle("oculto", datos.plazas > 0);
-      $("lleno").textContent = "Ya están los dos jugadores. Para jugar con otras personas, vacía la partida.";
+    // ---------- pantallas ----------
+    function mostrar(id) {
+      ["p-inicio", "p-instr", "p-lista", "cargando"].forEach((k) => $(k).classList.toggle("oculto", k !== id));
+      if (id !== "p-lista") { $("pie").classList.add("oculto"); cerrarMenu(); }
     }
 
     function pintar() {
       if (!datos) return;
-      if (!elegido || !yo || !datos.jugadores.includes(yo)) return pintarQuien();
-      if (!fin(yo)) return pintarSalida();
-      $("pantalla-quien").classList.add("oculto"); $("pantalla-salida").classList.add("oculto"); $("pantalla-lista").classList.remove("oculto");
+      if (!elegido || !yo || !datos.jugadores.includes(yo)) return pintarInicio();
+      if (!fin(yo) && !datos.revelado) return pintarInstr();
+      pintarLista();
+    }
+
+    function textoEstado(j) {
+      if (datos.revelado) return "compra revelada";
+      const r = restante(j);
+      return r === null ? "aún no ha salido a comprar" : r === 0 ? "ya ha terminado" : "comprando · " + mmss(r);
+    }
+
+    function pintarInicio() {
+      mostrar("p-inicio");
+      const nombres = datos.jugadores || [];
+      $("t-jugadores").textContent = nombres.length ? "¿Quién eres?" : "Para empezar, escribe tu nombre";
+      $("jugadores").innerHTML = nombres.map((n) => `<button class="jugador${n === yo ? " ultimo" : ""}" data-n="${esc(n)}" type="button">
+          <span><span class="nombre">${esc(n)}</span>${n === yo ? '<br><span class="nota">Entraste así la última vez</span>' : ""}</span>
+          <span class="estado-j">${esc(textoEstado(n))} <span class="flecha" aria-hidden="true">›</span></span></button>`).join("");
+      $("form-nombre").classList.toggle("oculto", datos.plazas <= 0);
+      $("l-nombre").textContent = nombres.length ? "¿No estás en la lista? Escribe tu nombre" : "Tu nombre";
+      $("n-nombre").textContent = nombres.length ? "" : "La otra persona hará lo mismo en su móvil.";
+      $("lleno").classList.toggle("oculto", datos.plazas > 0);
+      $("lleno").textContent = "Ya estáis los dos. Si queréis jugar otra vez desde cero, pulsad «Empezar una partida nueva».";
+    }
+
+    function compartidos() {
+      const n = [...new Set(datos.items.filter((i) => i.solo).map((i) => i.hueco))].map((h) => "<b>" + esc(h.charAt(0).toLowerCase() + h.slice(1)) + "</b>");
+      if (!n.length) return "";
+      return (n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n[n.length - 1] : n[0]).replace(/^<b>(.)/, (m, c) => "<b>" + c.toUpperCase());
+    }
+
+    function pintarInstr() {
+      mostrar("p-instr");
+      const otro = otroDe() || "la otra persona";
+      $("hola").innerHTML = "Hola, <em>" + esc(yo) + "</em>";
+      $("reloj-salida").textContent = mmss(datos.minutos * 60000);
+      $("sub-instr").textContent = "para hacer tu compra desde que pulses el botón";
+      const c = compartidos();
+      $("reglas").innerHTML = [
+        ["🛒", `Cuando pulses el botón empieza tu cuenta atrás de <b>${datos.minutos} minutos</b>. Si acabas antes, pulsa «He terminado».`],
+        ["½", `De cada plato coges <b>la mitad</b> de los huecos. El resto es para ${esc(otro)}: quien llega antes, elige.`],
+        ["✍️", `Al coger un hueco escribe <b>qué vas a comprar</b>. ${esc(cap(otro))} no lo verá hasta que reveléis.`],
+        ["🔗", `Las dos <b>proteínas</b> (entrante y principal) son una para cada uno, y no pueden ser del mismo tipo: tierra, mar o huerto.`],
+        c ? ["👥", `${c}: lo compráis <b>los dos</b>.`] : null,
+        ["🥂", `Cuando terminéis, revelad la compra y Gemini os propondrá platos.`]
+      ].filter(Boolean).map(([ic, t]) => `<li><span class="ic" aria-hidden="true">${ic}</span><span>${t}</span></li>`).join("");
+      const ro = otroDe() ? restante(otroDe()) : undefined;
+      $("aviso-otro").textContent = !otroDe() ? "Aún falta que entre la otra persona, pero puedes empezar ya." :
+        ro === null ? `${otro} todavía no ha empezado.` : ro === 0 ? `${otro} ya ha terminado su compra.` : `${otro} está comprando: le quedan ${mmss(ro)}.`;
+    }
+
+    function pintarLista() {
+      mostrar("p-lista");
       if (!pintado) { avisadoFin = sinTiempo(); pintado = true; }
-      const otro = datos.jugadores.find((n) => n !== yo) || "el otro";
+      const otro = otroDe() || "el otro";
       const items = datos.items, porId = Object.fromEntries(items.map((i) => [i.id, i]));
       const mios = items.filter((i) => i.por === yo).length, suyos = items.filter((i) => i.por && i.por !== yo).length;
-      $("btn-yo").textContent = "👤 " + yo + " ⇄"; $("btn-yo").setAttribute("aria-label", "Eres " + yo + ". Cambiar de jugador");
+      $("btn-yo").innerHTML = "👤 " + esc(yo) + " ▾";
       $("n-mios").textContent = mios + "/" + datos.maximo;
-      $("n-suyos").textContent = suyos; $("l-suyos").textContent = "De " + otro; $("f-suyos").textContent = "De " + otro;
+      $("n-suyos").textContent = suyos; const de = otroDe() ? "De " + otro : "Del otro"; $("l-suyos").textContent = de; $("f-suyos").textContent = de;
       $("n-libres").textContent = items.length - mios - suyos;
       $("b1").style.width = (mios / items.length * 100) + "%"; $("b2").style.width = (suyos / items.length * 100) + "%";
+      $("m-reiniciar").classList.toggle("oculto", !!datos.revelado);
       cuenta();
+      pintarBanner();
+      pintarIdeas();
 
       const pasa = (i) => filtro === "todos" || (filtro === "libres" && !i.por) || (filtro === "mios" && i.por === yo) || (filtro === "suyos" && i.por && i.por !== yo);
       let html = "";
       for (const g of [...new Set(items.map((i) => i.plato))]) {
         const del = items.filter((i) => i.plato === g), vis = del.filter(pasa).filter((i) => !i.solo || i.solo === yo);
         if (!vis.length) continue;
-        const ic = g === "Mesa" && esNormal() ? "🕯️" : GRUPOS[g] ? GRUPOS[g][0] : "✦";
+        const comunes = del.filter((i) => !i.solo), mitad = Math.ceil(comunes.length / 2) + del.filter((i) => i.solo === yo).length;
         const misG = del.filter((i) => i.por === yo).length;
-        html += `<h2 class="plato"><span>${ic} ${esc(nombreGrupo(g))}</span><small>Tuyos ${misG}/${mitadDe(g)} · ${del.filter((i) => i.por).length}/${del.length} cogidos</small></h2>`;
-        const llenoComun = del.filter((i) => i.por === yo && !i.solo).length >= Math.ceil(del.filter((i) => !i.solo).length / 2);
-        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado], !i.solo && llenoComun, i.solo ? del.find((o) => o.solo && o.solo !== yo && o.hueco === i.hueco) : null)).join("");
+        html += `<h2 class="plato"><span>${iconoGrupo(g)} ${esc(nombreGrupo(g))}</span><small>Tuyos ${misG}/${mitad}</small></h2>`;
+        const lleno = comunes.filter((i) => i.por === yo).length >= Math.ceil(comunes.length / 2);
+        html += vis.map((i) => tarjeta(i, otro, porId[i.ligado], !i.solo && lleno, i.solo ? del.find((o) => o.solo && o.solo !== yo && o.hueco === i.hueco) : null)).join("");
       }
       $("lista").innerHTML = html || '<p class="vacio">No hay nada en este filtro.</p>';
 
@@ -384,87 +458,86 @@
         }
         anteriores[i.id] = i.por;
       });
-      pintarIdeas();
-      tic();
       if (reveladoAntes === false && datos.revelado) fuegos();
       reveladoAntes = datos.revelado;
-      $("pie").classList.toggle("oculto", !(datos.ocultar && !datos.revelado) || !(mios + suyos));
-      if (abierto) { const inp = document.querySelector(`[data-id="${CSS.escape(abierto)}"] input`); if (inp && !inp._foco) { inp.focus(); inp._foco = true; } }
+      const pie = !datos.revelado && datos.ocultar && (mios + suyos) > 0;
+      $("pie").classList.toggle("oculto", !pie);
+      if (pie && !dobles.revelar) $("btn-revelar").innerHTML = ambosTerminados() ? (esNormal() ? "🍽️" : "🥂") + " Revelar la compra" : "Revelar ya la compra";
+      tic();
+      if (abierto) { const inp = document.querySelector(`[data-id="${CSS.escape(abierto)}"] input[name="que"]`); if (inp && !inp._foco) { inp.focus(); inp._foco = true; } }
+    }
+
+    function pintarBanner() {
+      const b = $("banner"), otro = otroDe();
+      if (datos.revelado) { b.innerHTML = ""; return; }
+      const r = restante(yo), ro = otro ? restante(otro) : undefined;
+      if (r !== 0) { b.innerHTML = ""; return; }
+      if (ambosTerminados()) {
+        b.innerHTML = `<div class="banner listo"><h3>✓ Ya habéis terminado los dos</h3><p>Cuando estéis juntos con las bolsas, revelad la compra para ver qué ha traído cada uno.</p>
+          <div class="acciones"><button class="btn btn-principal" type="button" data-revelar>${esNormal() ? "🍽️" : "🥂"} Revelar la compra</button>
+          <button class="btn btn-sec" type="button" data-reiniciar>⏱ Reiniciar mi tiempo</button></div></div>`;
+        return;
+      }
+      const deOtro = !otro ? "Todavía falta que entre la otra persona." : ro === null ? `${esc(otro)} aún no ha salido a comprar.` : `${esc(otro)} sigue comprando: le quedan ${mmss(ro)}.`;
+      b.innerHTML = `<div class="banner fin"><h3>⏱ Se acabó tu tiempo</h3><p>Tu compra está cerrada. ${deOtro}</p>
+        <div class="acciones"><button class="btn btn-sec" type="button" data-reiniciar>⏱ Reiniciar mi tiempo</button></div></div>`;
+    }
+
+    function tic() {
+      if (!datos || $("p-lista").classList.contains("oculto")) {
+        if (datos && !$("p-inicio").classList.contains("oculto")) document.querySelectorAll(".jugador").forEach((b) => { const e = b.querySelector(".estado-j"); if (e) e.firstChild.textContent = textoEstado(b.dataset.n) + " "; });
+        if (datos && !$("p-instr").classList.contains("oculto") && otroDe()) pintarInstrOtro();
+        return;
+      }
+      const r = restante(yo), el = $("reloj"), otro = otroDe(), ro = otro ? restante(otro) : undefined;
+      const deOtro = datos.revelado ? "Compra revelada" : !otro ? "Esperando a la otra persona" : ro === null ? `${otro}: aún no ha salido` : ro === 0 ? `${otro}: ha terminado` : `${otro}: ${mmss(ro)}`;
+      el.className = "reloj" + (r !== null && r > 0 && r < 120000 ? " poco" : "");
+      el.innerHTML = `<span class="tiempo">${datos.revelado ? "🎉" : r === 0 ? "Terminado" : "⏱ " + mmss(r)}</span><small>${esc(deOtro)}</small>`;
+      $("btn-terminar").classList.toggle("oculto", !(r > 0) || datos.revelado);
+      if (r === 0 && !avisadoFin) { avisadoFin = true; abierto = null; toast("⏱ ¡Se acabó el tiempo! Tu compra está cerrada"); pintar(); }
+    }
+    function pintarInstrOtro() {
+      const otro = otroDe(), ro = restante(otro);
+      $("aviso-otro").textContent = ro === null ? `${otro} todavía no ha empezado.` : ro === 0 ? `${otro} ya ha terminado su compra.` : `${otro} está comprando: le quedan ${mmss(ro)}.`;
     }
 
     function tarjeta(i, otro, pareja, lleno, gemela) {
       const etq = (t) => (t && ETQ[t] ? `<span class="sello tipo">${ETQ[t]}</span>` : "");
       const dos = gemela ? `<div class="liga">👥 Lo compráis los dos. ${esc(otro)}: ${gemela.por ? (gemela.que ? "<b>" + esc(gemela.que) + "</b>" : "ya lo tiene 🤫") : "aún no lo tiene"}</div>` : "";
       const cab = `<div class="hueco">${esc(i.hueco)}${i.solo ? ' <span class="sello dos">Los dos</span>' : ""}</div><div class="pista">${esc(i.pista)}</div>`;
-      const cerrado = sinTiempo();
+      const cerrado = sinTiempo() || datos.revelado;
       const porPareja = !i.por && pareja && pareja.por === yo;
       const bloqueado = !i.por && (porPareja || lleno || cerrado);
       let liga = "";
-      if (!i.por && cerrado) liga = `<div class="liga">⏱ Tiempo agotado</div>`;
+      if (!i.por && cerrado) liga = "";
       else if (!i.por && lleno && !porPareja) liga = `<div class="liga">✓ Ya tienes tu mitad de este plato: el resto es para ${esc(otro)}.</div>`;
-      else if (pareja && !i.por && pareja.por && pareja.por !== yo && pareja.tipo) {
-        liga = `<div class="liga">🔗 ${esc(pareja.por)} trae la proteína del ${esc(pareja.plato.toLowerCase())} ${(ETQ[pareja.tipo] || "").toLowerCase()}: la tuya tiene que ser de otro tipo.</div>`;
-      }
-      else if (pareja && !i.por) {
-        liga = bloqueado
+      else if (pareja && !i.por && pareja.por && pareja.por !== yo && pareja.tipo) liga = `<div class="liga">🔗 ${esc(pareja.por)} trae la proteína del ${esc(pareja.plato.toLowerCase())} ${(ETQ[pareja.tipo] || "").toLowerCase()}: la tuya tiene que ser de otro tipo.</div>`;
+      else if (pareja && !i.por) liga = bloqueado
           ? `<div class="liga">🔗 Ya tienes la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: esta le toca a ${esc(otro)}.</div>`
           : `<div class="liga">🔗 Va ligada a la ${esc(pareja.hueco.toLowerCase())} del ${esc(pareja.plato.toLowerCase())}: quien coja una, deja la otra.</div>`;
-      }
       if (abierto === i.id) {
         const val = i.por === yo ? i.que : "";
         return `<article class="item mio" data-id="${esc(i.id)}">${cab}
           <form class="form" data-form="${esc(i.id)}">
-            <input name="que" maxlength="80" placeholder="¿Qué vas a comprar?" value="${esc(val)}" required autocomplete="off" aria-label="Qué vas a comprar para ${esc(i.hueco)}">
+            <input class="campo" name="que" maxlength="80" placeholder="¿Qué vas a comprar?" value="${esc(val)}" required autocomplete="off" aria-label="Qué vas a comprar para ${esc(i.hueco)}">
             ${i.pideTipo ? chips(i, pareja) : ""}
-            <div class="nota">${esc(otro)} no lo verá hasta que reveléis${i.pideTipo ? ", pero sí sabrá si es de tierra, de mar o del huerto" : ""}.</div>
+            <div class="nota">${esc(cap(otro))} no lo verá hasta que reveléis${i.pideTipo ? ", pero sí sabrá si es de tierra, de mar o del huerto" : ""}.</div>
             <div class="acciones"><button class="btn btn-sec" type="button" data-cancelar>Cancelar</button>
-            <button class="btn btn-coger" type="submit">${i.por === yo ? "Guardar" : "Confirmar"}</button></div>
+            <button class="btn btn-acento" type="submit">${i.por === yo ? "Guardar" : "Confirmar"}</button></div>
           </form></article>`;
       }
       if (!i.por) {
         return `<article class="item${bloqueado ? " bloq" : ""}" data-id="${esc(i.id)}"><div class="fila"><div>${cab}</div>
-          ${bloqueado ? "" : `<button class="btn btn-coger" type="button" data-coger="${esc(i.id)}">Lo cojo</button>`}</div>${liga}${dos}</article>`;
+          ${bloqueado ? "" : `<button class="btn btn-acento" type="button" data-coger="${esc(i.id)}">Lo cojo</button>`}</div>${liga}${dos}</article>`;
       }
       if (i.por === yo) {
         return `<article class="item mio" data-id="${esc(i.id)}">${cab}<div class="estado">
           <div><span class="sello mio">★ Tuyo</span> ${etq(i.tipo)} <span class="que">${esc(i.que)}</span></div>
-          <div class="acciones${sinTiempo() ? " oculto" : ""}"><button class="btn btn-sec" type="button" data-cambiar="${esc(i.id)}">Cambiar</button>
+          <div class="acciones${cerrado ? " oculto" : ""}"><button class="btn btn-sec" type="button" data-cambiar="${esc(i.id)}">Cambiar</button>
           <button class="btn btn-sec" type="button" data-soltar="${esc(i.id)}">Soltar</button></div></div>${dos}</article>`;
       }
-      const que = i.que ? `<span class="que">${esc(i.que)}</span>` : `<span class="que secreto">🤫 secreto hasta las doce</span>`;
+      const que = i.que ? `<span class="que">${esc(i.que)}</span>` : `<span class="que secreto">🤫 secreto hasta revelar</span>`;
       return `<article class="item suyo" data-id="${esc(i.id)}">${cab}<div class="estado"><div><span class="sello suyo">Lo tiene ${esc(i.por)}</span> ${etq(i.tipo)} ${que}</div></div></article>`;
-    }
-
-    function pintarIdeas() {
-      const box = $("ideas");
-      box.classList.toggle("oculto", !datos.revelado);
-      if (!datos.revelado) return;
-      if (datos.gemini && !datos.ideas && !datos.pensando && !pidiendoIdeas && !ideasPedidas) { ideasPedidas = true; pedirIdeas(false); }
-      const cab = '<h2>👩‍🍳 Ideas de Gemini</h2>';
-      if (!datos.gemini) { box.innerHTML = cab + '<p class="menu">Para pedir platos a Gemini falta poner la clave en la hoja, pestaña <b>Config → Clave Gemini</b>.</p>'; return; }
-      if (pidiendoIdeas || datos.pensando) { box.innerHTML = cab + '<p class="pensando"><i></i>Gemini está pensando platos con lo que habéis comprado…</p>'; return; }
-      const ideas = datos.ideas;
-      if (!ideas || !ideas.platos) { box.innerHTML = cab + '<button class="btn btn-oro" type="button" data-ideas="0">✨ Pedir ideas de platos</button>'; return; }
-      const lista = (a) => (a || []).map(esc).join(", ");
-      box.innerHTML = cab + (ideas.menu ? `<p class="menu">${esc(ideas.menu)}</p>` : "") +
-        ideas.platos.map((p) => `<article class="plato-idea"><span class="tag">${esc(p.tipo || "")}${p.tiempo ? " · " + esc(p.tiempo) : ""}${p.dificultad ? " · " + esc(p.dificultad) : ""}</span>
-          <h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion || "")}</p>
-          ${p.ingredientes && p.ingredientes.length ? `<div class="usa">Usa: <b>${lista(p.ingredientes)}</b></div>` : ""}
-          ${p.despensa && p.despensa.length ? `<div class="usa">De la despensa: ${lista(p.despensa)}</div>` : ""}
-          ${p.pasos && p.pasos.length ? `<details><summary>Cómo se hace</summary><ol>${p.pasos.map((x) => "<li>" + esc(x) + "</li>").join("")}</ol></details>` : ""}
-        </article>`).join("") +
-        `<button class="btn btn-sec" type="button" data-ideas="1">🔄 Otras ideas</button> <span class="meta">${ideas.fecha ? "Pedidas el " + esc(ideas.fecha) : ""}</span>`;
-    }
-
-    async function pedirIdeas(otra) {
-      if (pidiendoIdeas) return; pidiendoIdeas = true; pintarIdeas(); gen++;
-      try {
-        const d = await pedir({ accion: "sugerir", otra });
-        gen++;
-        if (d.items) recibir(d);
-        if (!d.ok) toast(d.error || "Gemini no ha respondido", true);
-      } catch (e) { toast("No he podido hablar con Gemini. Prueba otra vez.", true); }
-      pidiendoIdeas = false; pintar();
     }
 
     function chips(i, pareja) {
@@ -475,62 +548,85 @@
         `</div>${prohibido ? `<div class="nota">${esc(pareja.por)} ya trae ${ETQ[prohibido].toLowerCase()}.</div>` : ""}`;
     }
 
-    async function enviar(cuerpo, ok) {
-      if (ocupado) return; ocupado = true;
-      document.querySelectorAll(".btn").forEach((b) => (b.disabled = true));
+    function pintarIdeas() {
+      const box = $("ideas");
+      box.classList.toggle("oculto", !datos.revelado);
+      if (!datos.revelado) return;
+      if (datos.gemini && !datos.ideas && !datos.pensando && !pidiendoIdeas && !ideasPedidas) { ideasPedidas = true; pedirIdeas(false); }
+      const cab = "<h2>👩‍🍳 Ideas de platos</h2>";
+      if (!datos.gemini) { box.innerHTML = cab + '<p class="menu-txt">Para pedir platos a Gemini falta poner la clave en la hoja, pestaña <b>Config → Clave Gemini</b>.</p>'; return; }
+      if (pidiendoIdeas || datos.pensando) { box.innerHTML = cab + '<p class="pensando menu-txt"><i></i>Gemini está pensando platos con lo que habéis comprado. Suele tardar menos de un minuto…</p>'; return; }
+      const ideas = datos.ideas;
+      if (!ideas || !ideas.platos) { box.innerHTML = cab + '<p class="menu-txt">Gemini os propondrá platos con todo lo que habéis comprado.</p><button class="btn btn-principal" type="button" data-ideas="0">✨ Pedir ideas de platos</button>'; return; }
+      const lista = (a) => (a || []).map(esc).join(", ");
+      box.innerHTML = cab + (ideas.menu ? `<p class="menu-txt">${esc(ideas.menu)}</p>` : "") +
+        ideas.platos.map((p) => `<article class="plato-idea"><span class="tag">${esc(p.tipo || "")}${p.tiempo ? " · " + esc(p.tiempo) : ""}${p.dificultad ? " · " + esc(p.dificultad) : ""}</span>
+          <h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion || "")}</p>
+          ${p.ingredientes && p.ingredientes.length ? `<div class="usa">Usa: <b>${lista(p.ingredientes)}</b></div>` : ""}
+          ${p.despensa && p.despensa.length ? `<div class="usa">De la despensa: ${lista(p.despensa)}</div>` : ""}
+          ${p.pasos && p.pasos.length ? `<details><summary>Cómo se hace</summary><ol>${p.pasos.map((x) => "<li>" + esc(x) + "</li>").join("")}</ol></details>` : ""}
+        </article>`).join("") +
+        `<button class="btn btn-sec" type="button" data-ideas="1">🔄 Otras ideas</button><span class="meta">${ideas.fecha ? "Pedidas el " + esc(ideas.fecha) : ""}</span>`;
+    }
+    async function pedirIdeas(otra) {
+      if (pidiendoIdeas) return; pidiendoIdeas = true; pintarIdeas(); gen++;
       try {
-        gen++;
-        const d = await pedir(cuerpo);
-        gen++;
+        const d = await pedir({ accion: "sugerir", otra }); gen++;
         if (d.items) recibir(d);
-        if (d.ok) { abierto = null; if (ok) toast(ok); } else toast(d.error || "Algo ha fallado", true);
-      } catch (e) { toast("Sin conexión. Inténtalo otra vez.", true); }
-      ocupado = false; document.querySelectorAll(".btn").forEach((b) => (b.disabled = false)); pintar();
+        if (!d.ok) toast(d.error || "Gemini no ha respondido", true);
+      } catch (e) { toast("No he podido hablar con Gemini. Prueba otra vez.", true); }
+      pidiendoIdeas = false; pintar();
     }
 
-    // Fuegos artificiales al revelar
     function fuegos() {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const c = $("fuegos"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
-      c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.scale(dpr, dpr);
-      const colores = ["#f2dfb0", "#d9b36c", "#ffffff", "#c9cdd6", "#e8a87c"], ps = [];
+      c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const colores = esNormal() ? ["#c8693c", "#e3a23b", "#2f6b53", "#9a4a26"] : ["#c89b3c", "#1c2140", "#a3342f", "#e0b85a", "#3d4b8f"], ps = [];
       const estalla = () => {
         const cx = innerWidth * (.15 + Math.random() * .7), cy = innerHeight * (.12 + Math.random() * .4), col = colores[Math.floor(Math.random() * colores.length)];
         for (let k = 0; k < 70; k++) { const a = Math.random() * 6.283, v = 1.2 + Math.random() * 3.6; ps.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, col }); }
       };
-      let t0 = performance.now(), ultimo = 0;
+      const t0 = performance.now(); let ultimo = 0;
       (function frame(t) {
         if (t - t0 < 3200 && t - ultimo > 380) { estalla(); ultimo = t; }
         x.clearRect(0, 0, innerWidth, innerHeight);
         for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += .045; p.vx *= .985; p.vy *= .985; p.vida -= .012;
-          if (p.vida > 0) { x.globalAlpha = p.vida; x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, 2, 0, 6.283); x.fill(); } }
+          if (p.vida > 0) { x.globalAlpha = p.vida; x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, 2.2, 0, 6.283); x.fill(); } }
         x.globalAlpha = 1;
         if (t - t0 < 5200) requestAnimationFrame(frame); else x.clearRect(0, 0, innerWidth, innerHeight);
       })(t0);
     }
 
+    // ---------- acciones ----------
+    function entrar(n) { yo = n; elegido = true; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; pintado = false; reveladoAntes = null; abierto = null; pintar(); window.scrollTo(0, 0); }
+    function salir() { elegido = false; abierto = null; pintar(); window.scrollTo(0, 0); }
+    function cerrarMenu() { $("menu").classList.add("oculto"); $("btn-yo").setAttribute("aria-expanded", "false"); }
+
     document.addEventListener("click", (e) => {
-      const t = e.target.closest("button"); if (!t) return;
-      if (t.dataset.n) { entrar(t.dataset.n); return; }
-      if (t.dataset.ideas) return pedirIdeas(t.dataset.ideas === "1");
-      if (t.hasAttribute("data-vaciar")) {
-        if (!confirmarVaciar) { confirmarVaciar = true; document.querySelectorAll("[data-vaciar]").forEach((b) => { b.classList.add("seguro"); b.textContent = "¿Seguro? Se borra todo: nombres, compra e ideas. Pulsa otra vez"; });
-          setTimeout(() => { confirmarVaciar = false; document.querySelectorAll("[data-vaciar]").forEach((b) => { b.classList.remove("seguro"); b.textContent = "🗑️ Vaciar la partida"; }); }, 5000); return; }
-        confirmarVaciar = false; document.querySelectorAll("[data-vaciar]").forEach((b) => { b.classList.remove("seguro"); b.textContent = "🗑️ Vaciar la partida"; });
-        return enviar({ accion: "vaciar" }, "Partida vaciada. ¡Empezad de nuevo!").then(() => { yo = ""; elegido = false; ideasPedidas = false; anteriores = {}; try { localStorage.removeItem(CLAVE); } catch (er) {} pintarQuien(); });
-      }
-      if (t.id === "btn-salida") return enviar({ accion: "empezar" }, "¡Corre! Tienes " + datos.minutos + " minutos 🛒");
-      if (t.id === "btn-yo") { elegido = false; abierto = null; return pintarQuien(); }
+      const t = e.target.closest("button");
+      if (!t || !t.closest("#menu, #btn-yo")) cerrarMenu();
+      if (!t) return;
+      if (t.dataset.n) return entrar(t.dataset.n);
+      if (t.id === "btn-yo") { const m = $("menu"); m.classList.toggle("oculto"); t.setAttribute("aria-expanded", String(!m.classList.contains("oculto"))); return; }
+      if (t.hasAttribute("data-salir")) return salir();
       if (t.dataset.f) { filtro = t.dataset.f; document.querySelectorAll(".filtro").forEach((b) => b.classList.toggle("activo", b === t)); return pintar(); }
       if (t.dataset.coger || t.dataset.cambiar) { abierto = t.dataset.coger || t.dataset.cambiar; return pintar(); }
       if (t.hasAttribute("data-cancelar")) { abierto = null; return pintar(); }
       if (t.dataset.soltar) { const it = datos.items.find((i) => i.id === t.dataset.soltar); return enviar({ accion: "soltar", id: t.dataset.soltar }, `Has soltado «${it ? it.hueco : ""}»`); }
-      if (t.id === "btn-revelar") {
-        if (!confirmarRevelar) { confirmarRevelar = true; t.textContent = "¿Seguro? Pulsa otra vez para revelarlo todo"; setTimeout(() => { confirmarRevelar = false; t.textContent = txtRevelar(); }, 4000); return; }
-        confirmarRevelar = false; t.textContent = txtRevelar(); ideasPedidas = true;
-        return enviar({ accion: "revelar" }, "¡Revelado! Ya podéis ver toda la compra").then(() => { if (datos.revelado && datos.gemini && !datos.ideas) pedirIdeas(false); });
+      if (t.dataset.ideas) return pedirIdeas(t.dataset.ideas === "1");
+      if (t.id === "btn-salida") return enviar({ accion: "empezar" }, `¡Corre! Tienes ${datos.minutos} minutos 🛒`).then(() => window.scrollTo(0, 0));
+      if (t.id === "btn-terminar") return doble("terminar", [t], "¿Seguro? Pulsa otra vez", () => enviar({ accion: "terminar" }, "Compra cerrada. ¡Buen trabajo!"));
+      if (t.hasAttribute("data-reiniciar")) return doble("reiniciar", [t], "¿Seguro? Vuelve a empezar tu reloj", () => { cerrarMenu(); enviar({ accion: "reiniciar" }, "Tiempo reiniciado. Lee las reglas y sal cuando quieras").then(() => { avisadoFin = false; pintado = false; window.scrollTo(0, 0); }); });
+      if (t.hasAttribute("data-vaciar")) return doble("vaciar", [...document.querySelectorAll("[data-vaciar]")], "¿Seguro? Se borra todo. Pulsa otra vez", () =>
+        enviar({ accion: "vaciar" }, "Partida nueva. ¡Escribid vuestros nombres!").then(() => { yo = ""; elegido = false; ideasPedidas = false; anteriores = {}; try { localStorage.removeItem(CLAVE); } catch (er) {} pintar(); window.scrollTo(0, 0); }));
+      if (t.id === "btn-revelar" || t.hasAttribute("data-revelar")) {
+        const aviso = ambosTerminados() ? "¿Revelamos? Pulsa otra vez" : `${otroDe() || "La otra persona"} aún no ha terminado. ¿Revelar igualmente?`;
+        return doble("revelar", [t], aviso, () => { ideasPedidas = true;
+          enviar({ accion: "revelar" }, "¡Revelado! Ya podéis ver toda la compra").then(() => { window.scrollTo(0, 0); if (datos.revelado && datos.gemini && !datos.ideas) pedirIdeas(false); }); });
       }
     });
+
     document.addEventListener("input", (e) => {
       if (e.target.name !== "que") return;
       const f = e.target.closest("[data-form]"); if (!f || f.dataset.manual) return;
@@ -538,14 +634,11 @@
       if (r && !r.disabled) r.checked = true;
     });
     document.addEventListener("change", (e) => { if (e.target.name === "tipo") { const f = e.target.closest("[data-form]"); if (f) f.dataset.manual = "1"; } });
-    function entrar(n) {
-      yo = n; elegido = true; try { localStorage.setItem(CLAVE, yo); } catch (er) {} anteriores = {}; pintado = false; reveladoAntes = null; pintar();
-    }
     document.addEventListener("submit", (e) => {
       if (e.target.id === "form-nombre") {
         e.preventDefault();
         const n = $("nombre").value.trim(); if (!n) return;
-        return enviar({ accion: "unirse", nombre: n }).then(() => { if (datos.yo || (datos.jugadores || []).includes(n)) { $("nombre").value = ""; entrar(datos.yo || n); } });
+        return enviar({ accion: "unirse", nombre: n }).then((d) => { if (d && d.ok && d.yo) { $("nombre").value = ""; entrar(d.yo); } });
       }
       const f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault();
       const id = f.dataset.form, que = f.que.value.trim(); if (!que) return;
@@ -554,12 +647,12 @@
       if (it && it.pideTipo && !tipo) return toast("Marca si es de tierra, de mar o del huerto", true);
       enviar(it && it.por === yo ? { accion: "cambiar", id, que, tipo } : { accion: "coger", id, que, tipo }, it && it.por === yo ? "Cambiado" : `¡«${it ? it.hueco : ""}» es tuyo!`);
     });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
 
-    pintarQuien();
     cargar();
     setInterval(() => { if (!document.hidden && !ocupado && !abierto) cargar(); }, 4000);
-    setInterval(() => { if (datos) cuenta(); }, 30000);
     setInterval(tic, 1000);
+    setInterval(() => { if (datos && !$("p-lista").classList.contains("oculto")) cuenta(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && !abierto && !ocupado) cargar(); });
   }
   </script>
